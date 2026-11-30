@@ -2,7 +2,7 @@
    Ladestrategie:
    - Google (GA4 + Ads gtag.js): erst nach window.load + requestIdleCallback → blockiert LCP/TBT nicht.
      Die gtag('config',…)-Aufrufe bleiben inline im <head> (Stub-Queue), Consent Mode v2 unverändert.
-   - Leadinfo (inkl. Leadbot-Chat-Widget): erst bei erster Nutzerinteraktion (Scroll/Klick/Taste/Touch).
+   - Leadinfo (nur Firmen-Erkennung, Leadbot-Chat ausgeblendet seit 30.11.2026): erst bei erster Nutzerinteraktion.
      Vor dem Laden wird CSS injiziert, das das Widget von Anfang an position:fixed mit fester
      Mindestgröße hält → kein Layout-Shift beim Einblenden. */
 (function () {
@@ -52,10 +52,9 @@
   function reserveWidgetSpace() {
     var st = document.createElement('style');
     st.textContent =
-      /* Leadbot von der ersten Millisekunde an fixed + feste Button-Maße → kein CLS */
-      'div.widget.bot{position:fixed!important;margin:0!important;contain:layout;z-index:9998}' +
-      'div.widget.bot.bot-right{right:16px;bottom:16px;min-width:64px;min-height:64px}' +
-      'div.widget.bot.bot-left{left:16px;bottom:16px;min-width:64px;min-height:64px}';
+      /* Leadbot-Chat aus (Tobias 30.11.2026: „keinen Chat über Leadinfo“). Leadinfo erkennt weiter nur Firmen.
+         Eigener Chat: assets/js/chat.js → /api/chat → Admin-CRM. */
+      'div.widget.bot,iframe[src*="leadinfo"][src*="bot"]{display:none!important}';
     document.head.appendChild(st);
   }
 
@@ -71,6 +70,14 @@
     fix();
     setTimeout(function () { mo.disconnect(); }, 20000);
   }
+
+  /* Eigener Chat (30.11.2026): lädt bei der ersten Interaktion, nicht auf der Weihnachts- oder Präsentationsseite */
+  var chatGeladen = false;
+  function ladeChat() {
+    if (chatGeladen || /^\/(weihnachtsservice|p)\//.test(location.pathname)) return; chatGeladen = true;
+    var s = document.createElement('script'); s.src = '/assets/js/chat.js?v=2026113001'; s.defer = true; document.head.appendChild(s);
+  }
+  EVENTS.forEach(function (t) { window.addEventListener(t, ladeChat, { passive: true, once: true }); });
 
   function initLeadinfo() {
     if (liLoaded) return;

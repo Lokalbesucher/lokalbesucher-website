@@ -314,6 +314,16 @@ D1 `lokalbesucher-admin`, `data.quelle = 'website'`, `data.formular = source`) +
 (Standard info@lokalbesucher.de) mit Link in die Akte. **Keine Weiterleitung an GoHighLevel oder Zapier mehr**, auch kein
 Direktversand aus dem Browser. Fällt `/api/lead` aus: Warteschlange im Browser + Mail-Link. Im CRM-Tag „Website-Formular“.
 
+### Eigener Chat (seit 2026-11-30)
+Leadinfo-Leadbot ist ausgeblendet (`third-party.js`, Leadinfo erkennt nur noch Firmen). Eigener Chat: `assets/js/chat.js`
+(lädt erst bei der ersten Interaktion über `third-party.js`, nicht auf `/weihnachtsservice/` und `/p/`), Backend
+`functions/api/chat.js` (Claude `claude-opus-5-5`, effort low, direkter fetch wie `/api/ai-check`, Secret `ANTHROPIC_API_KEY`).
+Start erst nach Klick „Chat starten“ mit Hinweis (KI, Anthropic USA, keine Cookies). Gespeichert wird nur über das Werkzeug
+`anfrage_speichern`, wenn der Besucher Name + Telefon/E-Mail nennt → `crmLead()` (Tag „Website-Formular“, Formular `chat`,
+Verlauf in `data.chat`). Limit 40 Nachrichten je IP/Tag, 600 gesamt (KV). Lage: Desktop über dem WhatsApp-Knopf, Handy daneben,
+ausgeblendet solange der Cookie-Banner offen ist. Fakten im Systemprompt bei Preis-/Produktänderungen mitziehen.
+Datenschutz §10a „Chat“.
+
 ### Interne Dateien sperren (seit 2026-11-11)
 Pages veröffentlicht das ganze Repo (`pages_build_output_dir = "."`). Bis 11.11.2026 waren deshalb `CLAUDE.md`, `docs/`, `scripts/`, `migrations/`, `tmp/`, `.github/`, `wrangler.toml` und `package.json` öffentlich abrufbar. Jetzt gibt `functions/_middleware.js` dort 404 (Seite `404.html`, `noindex`). **Ausnahme:** `docs/news-regeln.md` und `docs/news-routine.md` bleiben erreichbar (mit `X-Robots-Tag: noindex`), weil die News-Routine sie per curl von der Live-Seite liest. Die Middleware läuft nur auf den Pfaden in `_routes.json` – **neue Function-Pfade oder neue interne Ordner dort eintragen**, sonst läuft die Function nicht bzw. der Ordner ist öffentlich. Achtung: Das GitHub-Repo selbst ist öffentlich, dort ist alles weiter lesbar.
 

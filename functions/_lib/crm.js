@@ -12,7 +12,7 @@ export async function crmLead(env, request, data, source) {
   let mail = false;                       // ohne Kontaktweg kein Lead
   const page = s(request.headers.get('Referer'));
   const extra = {};
-  for (const [k, v] of Object.entries(data)) if (!['name', 'email', 'phone', 'telefon', 'tel', 'company', 'companyName', 'firma', 'cf-turnstile-response', 'turnstile'].includes(k) && v != null && v !== '') extra[k] = typeof v === 'string' ? v.slice(0, 1000) : v;
+  for (const [k, v] of Object.entries(data)) if (!['name', 'email', 'phone', 'telefon', 'tel', 'company', 'companyName', 'firma', 'cf-turnstile-response', 'turnstile'].includes(k) && v != null && v !== '') extra[k] = typeof v === 'string' ? v.slice(0, k === 'chat' ? 6000 : 1000) : v;
   const d = { quelle: 'website', formular: source, ...extra };
   let id = null;
   if (env.ADMIN_DB) {
