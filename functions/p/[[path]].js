@@ -146,6 +146,8 @@ async function zeigen(request, env, ctx, url, slug, pfad) {
   const f = await datei(env, request, slug, d0, start ? 'index.html' : pfad);
   if (!f) return fehlt();
   if (!start) return new Response(f.body, { headers: kopf({ 'Content-Type': f.ct, 'Cache-Control': 'private, max-age=86400' }) });
+  /* Interne Sitzungen (@lokalbesucher.de, z. B. beim Präsentieren beim Kunden): kein Besuch, keine Messung, keine Mail. */
+  if (intern(s.email)) return new Response(f.body, { headers: kopf({ 'Content-Type': 'text/html;charset=utf-8' }) });
 
   const d = await db(env);
   const id = token(), cf = request.cf || {}, titel = d0.meta.titel || slug;
