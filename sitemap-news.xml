@@ -1,27 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://lokalbesucher.de/news/2026-11-google-lokale-dienstleistungen-umzug-google-ads/</loc>
+    <loc>https://lokalbesucher.de/news/2026-11-google-dezember-core-update-vorab-angekuendigt/</loc>
     <news:news>
       <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
-      <news:publication_date>2026-11-27T08:00:00+02:00</news:publication_date>
-      <news:title>Lokale Dienstleistungsanzeigen ziehen in Google Ads um</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://lokalbesucher.de/news/2026-11-ki-modus-studie-empfehlungen-aus-google-suche/</loc>
-    <news:news>
-      <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
-      <news:publication_date>2026-11-26T08:00:00+02:00</news:publication_date>
-      <news:title>Studie: Googles KI-Modus empfiehlt, was die Suche liefert</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://lokalbesucher.de/news/2026-11-microsoft-ads-ki-uebersichten-alle-maerkte-ki-label/</loc>
-    <news:news>
-      <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
-      <news:publication_date>2026-11-25T08:00:00+02:00</news:publication_date>
-      <news:title>Bing: Werbung in KI-Übersichten, KI-Bilder mit Label</news:title>
+      <news:publication_date>2026-11-30T08:00:00+02:00</news:publication_date>
+      <news:title>Google kündigt Dezember-Core-Update erstmals vorab an</news:title>
     </news:news>
   </url>
 </urlset>
