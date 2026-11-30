@@ -173,7 +173,7 @@ Migration von WordPress (TheGem/Elementor) zu purem HTML — kein Framework, kei
 | `/news/` | **News-Feed** für lokales Marketing (Google, Meta, Apple Maps, Bing Places, KI-Suche) — Kategorie-Seiten `/news/<plattform|thema>/`, Meldungen `/news/JJJJ-MM-slug/`, RSS `/news/feed.xml`, Redaktionsseite `/news/redaktion/`, Google-News-Sitemap `/sitemap-news.xml`, siehe §20 |
 | `/google-unternehmensprofil/` | **Leitseite Wissens-Hub** „Google Unternehmensprofil: Der komplette Leitfaden" (bundesweit, informational, kein NRW-/Agentur-Keyword) — Cluster-Artikel unter `/ratgeber/google-unternehmensprofil-*/`, siehe §19 |
 
-**Service-Landingpages** (conversion-optimiert, On-Page-Lead-Formular → geteilter GHL-Webhook, unterschieden per `source`)
+**Service-Landingpages** (conversion-optimiert, On-Page-Lead-Formular → Admin-CRM, unterschieden per `source`)
 | URL | `source` |
 |-----|----------|
 | `/meta-ads/` | `meta-ads` |
@@ -306,6 +306,13 @@ html oder body.
 ### _redirects
 - `/home/faq/` → `/faq/` 301 (Redirect-Loop-Bug fixen)
 - Alle alten WordPress-URLs → neue URLs 301
+
+### Formular-Anfragen → eigenes CRM (seit 2026-11-30)
+Alle Formulare rufen `lbSendLead()` (`assets/js/lead.js`) → `POST /api/lead` (`functions/api/lead.js`). Dort: Protokoll in
+`KI_DB.leads`, dann `crmLead()` (`functions/_lib/crm.js`): Lead in `events` der Admin-Datenbank (Binding `ADMIN_DB` =
+D1 `lokalbesucher-admin`, `data.quelle = 'website'`, `data.formular = source`) + Sofort-Mail per Resend an `MAIL_TO`
+(Standard info@lokalbesucher.de) mit Link in die Akte. **Keine Weiterleitung an GoHighLevel oder Zapier mehr**, auch kein
+Direktversand aus dem Browser. Fällt `/api/lead` aus: Warteschlange im Browser + Mail-Link. Im CRM-Tag „Website-Formular“.
 
 ### Interne Dateien sperren (seit 2026-11-11)
 Pages veröffentlicht das ganze Repo (`pages_build_output_dir = "."`). Bis 11.11.2026 waren deshalb `CLAUDE.md`, `docs/`, `scripts/`, `migrations/`, `tmp/`, `.github/`, `wrangler.toml` und `package.json` öffentlich abrufbar. Jetzt gibt `functions/_middleware.js` dort 404 (Seite `404.html`, `noindex`). **Ausnahme:** `docs/news-regeln.md` und `docs/news-routine.md` bleiben erreichbar (mit `X-Robots-Tag: noindex`), weil die News-Routine sie per curl von der Live-Seite liest. Die Middleware läuft nur auf den Pfaden in `_routes.json` – **neue Function-Pfade oder neue interne Ordner dort eintragen**, sonst läuft die Function nicht bzw. der Ordner ist öffentlich. Achtung: Das GitHub-Repo selbst ist öffentlich, dort ist alles weiter lesbar.
@@ -589,7 +596,7 @@ Ausführen mit: `python scripts/download-images.py`
 **Phase 2 — laufend (aktueller Fokus):**
 - Conversion-Service-LPs (meta/google/seo/social) — live, feeden geteilten GHL-Webhook
 - Lokale Stadt-Seiten — Bochum + Recklinghausen live; weitere nur mit echtem Beleg
-- **OFFEN (Tobias / per Browser-Prompt):** GHL-Workflow je `source` taggen (siehe Memory `project_tracking`)
+- **GoHighLevel ist raus (30.11.2026, Tobias: „alles in mein CRM, nichts mehr in GHL“):** siehe §7 „Formular-Anfragen“
 - **News-Feed /news/ live (2026-09-16)** — 12 Start-Meldungen + bisher 2 tagesaktuelle Meldungen von Tobias (16.09. DMA/Buchungsportale, 21.09. „Google ruft an" / Tab „Erfasste Informationen"). Ziel: 2–4 Meldungen/Woche, damit Google die Seite als Nachrichtenquelle einstuft (siehe §20)
 - **OFFEN (Tobias):** Google Publisher Center + Bing PubHub einrichten — Browser-Agent kann die Domains nicht öffnen (Erweiterung blockt `publishercenter.google.com` und `pubhub.bing.com`), Werte stehen in der Session-Notiz / Memory `project_news_hub`
 - **News-Freigabe im Admin (seit 2026-10-05):** Tobias gibt unter `lokalbesucher.de/admin/news` frei (Wochenpaket kommt seit 11.10.2026 **sonntags** früh, vorher montags; Tages-Check Mo–Sa); `.github/workflows/news-publish.yml` veröffentlicht freigegebene Meldungen automatisch (siehe §20, „Automatische Veröffentlichung“)

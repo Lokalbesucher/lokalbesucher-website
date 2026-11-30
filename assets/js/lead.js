@@ -4,8 +4,7 @@
      1. POST /api/lead            same-origin Proxy (Cloudflare Pages Function).
                                   Wird nicht von Adblockern geblockt, wiederholt
                                   serverseitig und liefert einen echten Status.
-     2. Direkt zum Webhook        Sicherheitsnetz, falls die Function fehlt oder
-                                  ausfaellt — entspricht dem alten Verhalten.
+     2. (entfallen 30.11.2026: kein Direktversand an GHL mehr)
      3. Warteschlange + Mailto    Schlaegt beides fehl, wird der Lead in
                                   localStorage geparkt (naechster Seitenaufruf
                                   versucht es erneut) UND dem Besucher ein
@@ -22,29 +21,10 @@
   var MAILBOX = 'info@lokalbesucher.de';
   var MAX_QUEUE = 20;
 
-  var GHL_LEAD     = 'https://services.leadconnectorhq.com/hooks/Ok3thIff14hF3QHsquxH/webhook-trigger/d1f245e0-1d61-4177-af6c-a15378ba74d0';
-  var GHL_BERATUNG = 'https://services.leadconnectorhq.com/hooks/Ok3thIff14hF3QHsquxH/webhook-trigger/93baa80a-b89b-4fe7-853d-7b58b2ab79a1';
-  var GHL_SCHEMA   = 'https://services.leadconnectorhq.com/hooks/Ok3thIff14hF3QHsquxH/webhook-trigger/9fb77c47-19cd-454f-bf53-c3dccdaf05cd';
-  var ZAPIER_ROI   = 'https://hooks.zapier.com/hooks/catch/17928974/u0a57h7/';
-
-  /* Muss zu functions/api/lead.js passen — hier nur als Direkt-Fallback. */
-  var DIRECT = {
-    'homepage': GHL_LEAD,
-    'ki-check': GHL_LEAD,
-    'meta-ads': GHL_LEAD,
-    'google-ads': GHL_LEAD,
-    'seo-agentur': GHL_LEAD,
-    'social-media-agentur': GHL_LEAD,
-    'google-business-agentur-bochum': GHL_LEAD,
-    'google-business-agentur-recklinghausen': GHL_LEAD,
-    'werbeagentur-recklinghausen': GHL_LEAD,
-    'bewertungsmanagement': GHL_BERATUNG,
-    'google-business-agentur': GHL_BERATUNG,
-    'schema-beratung': GHL_BERATUNG,
-    'schema-generator': GHL_SCHEMA,
-    'roi-kalkulator': ZAPIER_ROI
-  };
-  var FORM_ENCODED = { 'schema-generator': true, 'roi-kalkulator': true };
+  /* Seit 30.11.2026 kein Direktversand mehr an GHL/Zapier (Tobias: „alles in mein CRM, nichts mehr in GHL“).
+     Einziger Weg ist /api/lead; faellt der aus, greifen Warteschlange + Mailto. */
+  var DIRECT = {};
+  var FORM_ENCODED = {};
 
   function post(url, body, type) {
     return fetch(url, {
