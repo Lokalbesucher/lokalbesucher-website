@@ -6,6 +6,8 @@
  *
  *   GET  ?deck=<slug>            Besuche einer Präsentation      ?besuch=<id>  Sekunden je Seite
  *   POST (Formular)              persönlichen Link anlegen, auf Wunsch gleich per Mail verschicken
+ *   POST art=reset               Messung eines Decks zurücksetzen (eigene Testbesuche): Besuche und Sekunden löschen,
+ *                                Sitzungen über persönliche Links abmelden, Gerätezähler der Links auf 0
  * Liste der Präsentationen: /p-daten/liste.json (schreibt lokalbesucher-tools/decks/veroeffentlichen.mjs).
  */
 import { deny, authorized, ssoVerify, ssoSign } from '../admin.js';
@@ -120,7 +122,9 @@ Tobias Frank</textarea></div>
 <div class="breit bar" style="margin:0"><button class="btn" name="art" value="link">Nur Link anlegen</button><button class="btn gelb" name="art" value="mail">Link anlegen und per Mail schicken</button></div></form>
 <h2>Persönliche Links</h2><div class="wrap"><table><thead><tr><th>Angelegt</th><th>Für</th><th>Gültig bis</th><th>Geöffnet auf</th><th>Link</th></tr></thead><tbody>
 ${einl.results.map((e) => { const l = `${SITE}/p/${slug}/?k=${e.token}`; return `<tr><td style="white-space:nowrap">${zeit(e.created_at)}${e.gemailt ? '<br><span class="tag g">gemailt</span>' : ''}</td><td><strong>${esc(e.name)}</strong>${e.firma ? ' · ' + esc(e.firma) : ''}<br>${esc(e.email)}</td><td style="white-space:nowrap">${zeit(e.expires_at)}</td><td>${e.geraete} ${e.geraete === 1 ? 'Gerät' : 'Geräten'}</td><td><button class="btn" type="button" data-kopie="${esc(l)}">Link kopieren</button><div class="link">${esc(l)}</div></td></tr>`; }).join('') || '<tr><td class="leer" colspan="5">Noch kein persönlicher Link angelegt.</td></tr>'}
-</tbody></table></div>`);
+</tbody></table></div>
+<h2>Messung zurücksetzen</h2>
+<form method="post" action="?deck=${esc(slug)}" onsubmit="return confirm('Alle Besuche dieser Präsentation löschen? Das lässt sich nicht rückgängig machen.')"><input type="hidden" name="slug" value="${esc(slug)}"><p style="color:var(--muted);margin:0 0 10px">Für eigene Testbesuche: löscht alle Besuche und Lesezeiten dieser Präsentation, meldet alle Geräte ab, die über einen persönlichen Link drin sind, und setzt die Gerätezähler zurück. Die Links selbst bleiben gültig.</p><button class="btn" name="art" value="reset">Besuche löschen und neu starten</button></form>`);
 }
 
 export async function onRequestGet({ request, env }) {
@@ -138,6 +142,18 @@ export async function onRequestPost({ request, env }) {
     const f = await request.formData();
     const slug = text(f.get('slug'), 80), name = text(f.get('name'), 80), firma = text(f.get('firma'), 80), email = text(f.get('email'), 200).toLowerCase();
     const perMail = f.get('art') === 'mail';
+    if (f.get('art') === 'reset') {
+      if (!slugOk(slug)) return new Response('Unbekannte Präsentation.', { status: 400, headers: kopf });
+      const d = await db(env);
+      const r = await d.batch([
+        d.prepare('DELETE FROM deck_slidezeit WHERE besuch IN (SELECT id FROM deck_besuche WHERE slug = ?)').bind(slug),
+        d.prepare('DELETE FROM deck_besuche WHERE slug = ?').bind(slug),
+        d.prepare('DELETE FROM deck_sessions WHERE einladung IN (SELECT token FROM deck_einladungen WHERE slug = ?)').bind(slug),
+        d.prepare('UPDATE deck_einladungen SET geraete = 0 WHERE slug = ?').bind(slug),
+      ]);
+      const n = (r[1] && r[1].meta && r[1].meta.changes) || 0;
+      return new Response(await ansicht(env, request, url, `<div class="ok">Messung zurückgesetzt: ${n} ${n === 1 ? 'Besuch' : 'Besuche'} gelöscht, Geräte abgemeldet. Die persönlichen Links gelten weiter.</div>`), { headers: kopf });
+    }
     const dk = slugOk(slug) ? await deck(env, request, slug) : null;
     let meldung;
     if (!dk || name.length < 2) meldung = '<p class="bad">Bitte einen Namen eintragen.</p>';
