@@ -5,9 +5,19 @@
   <link>https://lokalbesucher.de/news/local-seo/</link>
   <description>Lokales Ranking, Studien, Suchverhalten.</description>
   <language>de-de</language>
-  <lastBuildDate>Mon, 30 Nov 2026 06:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 06:00:00 GMT</lastBuildDate>
   <atom:link href="https://lokalbesucher.de/news/local-seo/feed.xml" rel="self" type="application/rss+xml"/>
   <image><url>https://lokalbesucher.de/assets/images/og-lokalbesucher.png</url><title>Lokalbesucher News: Local SEO</title><link>https://lokalbesucher.de/news/local-seo/</link></image>
+  <item>
+    <title>KI-Übersichten: Google erklärt, wen die KI verlinkt</title>
+    <link>https://lokalbesucher.de/news/2026-11-google-ki-uebersichten-quellenauswahl-erklaert/</link>
+    <guid isPermaLink="true">https://lokalbesucher.de/news/2026-11-google-ki-uebersichten-quellenauswahl-erklaert/</guid>
+    <pubDate>Wed, 02 Dec 2026 06:00:00 GMT</pubDate>
+    <author>info@lokalbesucher.de (Tobias Frank)</author>
+    <category>KI-Suche</category>
+    <category>Local SEO</category>
+    <description><![CDATA[Google beschreibt seit dem 24.11.2026 in einem offiziellen Dokument, wie KI-Übersichten und KI-Modus Quellen auswählen. Grundlage sind die normalen Suchergebnisse plus Zusatzsuchen. Verlinkt werden nur indexierte Seiten, die für ein Snippet infrage kommen und in der Search Console nicht von KI-Funktionen ausgeschlossen sind. Prüfe deine Leistungsseiten und halte Angaben aktuell und als Text lesbar.]]></description>
+  </item>
   <item>
     <title>Google kündigt Dezember-Core-Update erstmals vorab an</title>
     <link>https://lokalbesucher.de/news/2026-11-google-dezember-core-update-vorab-angekuendigt/</link>

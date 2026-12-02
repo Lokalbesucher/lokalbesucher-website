@@ -1563,5 +1563,51 @@
   ],
   "social": "/assets/images/news/google-dezember-core-update-vorab-angekuendigt-social.jpg",
   "image": "/assets/images/news/google-dezember-core-update-vorab-angekuendigt-og.webp"
+ },
+ {
+  "slug": "2026-11-google-ki-uebersichten-quellenauswahl-erklaert",
+  "date": "2026-12-02",
+  "platform": "ki-suche",
+  "topic": "local-seo",
+  "title": "KI-Übersichten: Google erklärt, wen die KI verlinkt",
+  "headline": "Warum verlinkt Googles KI meine Seite nicht? Google nennt jetzt die Bedingungen, und eine davon steckt in der Search Console",
+  "metaDesc": "Google erklärt erstmals offiziell, wie KI-Übersichten und KI-Modus Quellen auswählen. Was lokale Betriebe daraus für ihre Website ableiten sollten.",
+  "teaser": "Google hat aufgeschrieben, wie seine KI-Antworten die Seiten auswählen, auf die sie verlinken. Das Dokument gibt es auf Deutsch. Für lokale Betriebe stecken darin zwei Pflichten, die viele übersehen.",
+  "summary": "Google beschreibt seit dem <strong>24.11.2026</strong> in einem offiziellen Dokument, wie <strong>KI-Übersichten und KI-Modus</strong> Quellen auswählen. Grundlage sind die normalen Suchergebnisse plus Zusatzsuchen. Verlinkt werden nur indexierte Seiten, die für ein Snippet infrage kommen und in der Search Console nicht von KI-Funktionen ausgeschlossen sind. Prüfe deine Leistungsseiten und halte Angaben aktuell und als Text lesbar.",
+  "body": "        <figure>\n          <img src=\"/assets/images/news/google-ki-uebersichten-quellenauswahl-erklaert-2026.webp\" alt=\"Comic: Frau im Café zeigt auf ein Handy mit KI-Antwort und zwei leuchtenden Link-Karten\" width=\"928\" height=\"518\" loading=\"eager\" fetchpriority=\"high\" style=\"border-radius:12px;border:1px solid #1e2240\">\n          <figcaption style=\"font-size:.8rem;color:#7c83aa;margin-top:.5rem\">Google hat aufgeschrieben, welche Seiten in der KI-Antwort landen.</figcaption>\n        </figure>\n<p>Eine Kundin fragt Google nach einem Kinderzahnarzt in Dortmund, der samstags behandelt. Die KI-Übersicht nennt drei Praxen und verlinkt zwei Websites. Warum gerade diese zwei, war bisher Spekulation. Seit dem 24. November 2026 steht es schwarz auf weiß: Google hat auf Search Central das Dokument <a href=\"https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality?hl=de\" rel=\"noopener noreferrer\">„Quellenangaben und Faktizität in generativen KI-Funktionen der Google Suche“</a> veröffentlicht, auch auf Deutsch. Die zentrale Botschaft: Die KI verlinkt, was die normale Suche schon gut findet.</p><h2 id=\"was-ist-passiert\">Was steht in Googles neuem Dokument zur KI-Quellenauswahl?</h2><p>Google beschreibt vier Schritte. Zuerst prüft das System die Suchergebnisse, Snippets daraus erhält das Modell „als Grundlage für die Übersicht“. Dann kann es „eine oder mehrere ähnliche Suchanfragen“ ausführen, um Teile der ursprünglichen Frage abzudecken. Anschließend „synthetisiert“ das Modell die Antwort und verlinkt die Seiten, die sie stützen. Zuletzt entscheidet das System, wo und wie Links erscheinen, als Symbol im Text, als Quellenkarte oder als Karussell.</p><p>Für Betriebe ist ein Satz besonders wichtig: „Nur Seiten, die indexiert sind und für die Anzeige in der Google Suche mit einem Snippet infrage kommen […], können als belegende Links angezeigt werden. Außerdem muss deine Website in der Search Console in die generativen KI-Funktionen der Google Suche einbezogen sein.“ Das Dokument ist Teil des neuen Ranking-Bereichs auf Search Central, den Google am selben Tag eröffnet hat.</p><h2 id=\"welche-zahlen-gibt-es\">Welche Zahlen gibt es zu Links in KI-Übersichten?</h2><div class=\"statbox\"><div><div class=\"n\">4 Schritte</div><p>nennt Google für die Quellenauswahl: Suchergebnisse, Zusatzsuchen, Fundierung, Anzeige (Google Search Central, 24.11.2026)</p></div><div><div class=\"n\">76,8 %</div><p>der KI-Übersichten hatten am 21.09.2026 den ersten Link im ersten Drittel der Antwort (Peec AI, David Konitzny, laut Search Engine Roundtable)</p></div><div><div class=\"n\">51,8 %</div><p>waren es am 20.11.2026, ein Minus von 25 Prozentpunkten in zwei Monaten (Peec AI, Stichprobe nicht veröffentlicht)</p></div></div><p>Die beiden Peec-Werte erzählen die unbequeme Hälfte der Geschichte. Google erklärt, wie Links ausgewählt werden, rückt sie aber zugleich tiefer in die Antwort. Wer verlinkt wird, ist also noch nicht automatisch sichtbar. Umso wichtiger ist es, überhaupt in der Auswahl zu landen.</p><h2 id=\"wer-gewinnt\">Welche Websites profitieren von Googles Regeln?</h2><p>Im Vorteil sind Betriebe, deren Website schon in der normalen Suche ordentlich dasteht. Google schreibt, die KI-Funktionen seien „direkt in die Ranking- und Qualitätssysteme der Google Suche integriert“. Ein Restaurant, dessen Öffnungszeiten, Speisekarte und Reservierungshinweise als Text auf der Seite stehen, liefert genau das, was das Modell zitieren kann. Google rät ausdrücklich, wichtige Informationen „in Textform“ bereitzustellen und sie aktuell zu halten.</p><h2 id=\"wer-verliert\">Wer fällt bei der Quellenauswahl der KI durch?</h2><p>Verlieren dürften Betriebe, deren wichtigste Angaben in Bildern stecken: die Speisekarte als Foto, die Preisliste als PDF-Scan, der Notdienst nur auf einem Banner. Was das Modell nicht als Text lesen kann, kann es nicht belegen. Dazu kommen Websites, die in der Search Console versehentlich von den KI-Funktionen ausgeschlossen wurden. Wie sich so ein Ausschluss auswirkt, zeigt unsere Meldung <a href=\"/news/2026-11-ki-uebersichten-opt-out-weniger-klicks/\" rel=\"noopener noreferrer\">zum Opt-out aus KI-Übersichten</a>. Auch wer Seitendaten ohne echte Änderung aktualisiert, handelt gegen Googles Rat: Das Datum soll sich nur ändern, „wenn sich der Inhalt wesentlich geändert hat“.</p><h2 id=\"wie-reagieren\">Wie bringst du deine Seiten in die KI-Auswahl?</h2><ul><li><strong>Die Search-Console-Einstellung prüfen.</strong> Kontrolliere, ob deine Website in die generativen KI-Funktionen einbezogen ist, sonst bist du von vornherein raus.</li><li><strong>Bilder in Text übersetzen.</strong> Öffnungszeiten, Preise, Leistungen und Einzugsgebiet gehören als echter Text auf die Seite, das Foto darf bleiben.</li><li><strong>Eine „Über uns“-Seite pflegen.</strong> Google nennt Angaben zum Autor oder zur Website als Vertrauenssignal, für Betriebe heißt das: Inhaber, Meisterbrief, Standort.</li><li><strong>Den neuen Leistungsbericht nutzen.</strong> Google verweist auf den Bericht zu generativen KI-Funktionen in der Search Console, damit siehst du, ob die KI dich schon zeigt.</li></ul><p>Googles KI erfindet ihre Quellen nicht neu, sie bedient sich bei den Seiten, die in der Suche schon vorne stehen.</p>",
+  "fazit": "Google hat offengelegt, dass KI-Übersichten und KI-Modus nur indexierte, in der Search Console zugelassene Seiten verlinken und sich auf die normale Suche stützen. Prüfe die Einstellung und stelle deine wichtigsten Angaben als Text auf die Website.",
+  "impact": "Ob deine Website in Googles KI-Antworten verlinkt wird, entscheidet sich an zwei prüfbaren Punkten: Search-Console-Einstellung und lesbarer Text.",
+  "sources": [
+   {
+    "label": "Google Search Central, Quellenangaben und Faktizität in generativen KI-Funktionen der Google Suche, 24.11.2026 (aktualisiert 27.11.2026), abgerufen am 29.11.2026",
+    "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality?hl=de"
+   },
+   {
+    "label": "Search Engine Roundtable, Google On How Links Are Selected & Shown In AI Overviews & AI Mode, 25.11.2026, abgerufen am 29.11.2026",
+    "url": "https://www.seroundtable.com/google-ai-overviews-ai-mode-link-selection-42617.html"
+   },
+   {
+    "label": "Search Engine Roundtable, Google Burying Links Deeper Down In AI Overviews, 24.11.2026, abgerufen am 29.11.2026",
+    "url": "https://www.seroundtable.com/google-pushing-links-in-ai-overviews-down-42600.html"
+   }
+  ],
+  "keywords": [
+   "KI-Übersichten Quellen",
+   "Google KI-Modus Links",
+   "in KI-Übersichten verlinkt werden",
+   "generative KI-Funktionen Search Console"
+  ],
+  "related": [
+   {
+    "href": "/ratgeber/ki-sichtbarkeit-lokale-unternehmen/",
+    "label": "KI-Sichtbarkeit für lokale Unternehmen"
+   },
+   {
+    "href": "/ki-sichtbarkeits-check/",
+    "label": "KI-Sichtbarkeits-Check"
+   }
+  ],
+  "social": "/assets/images/news/google-ki-uebersichten-quellenauswahl-erklaert-social.jpg",
+  "image": "/assets/images/news/google-ki-uebersichten-quellenauswahl-erklaert-og.webp"
  }
 ]
