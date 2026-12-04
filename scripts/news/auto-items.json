@@ -1655,5 +1655,47 @@
   ],
   "social": "/assets/images/news/meta-muse-ki-agent-grossbritannien-noch-nicht-deutschland-social.jpg",
   "image": "/assets/images/news/meta-muse-ki-agent-grossbritannien-noch-nicht-deutschland-og.webp"
+ },
+ {
+  "slug": "2026-11-chatgpt-business-agents-ausserhalb-usa",
+  "date": "2026-12-04",
+  "platform": "ki-suche",
+  "topic": "unternehmensprofile",
+  "title": "ChatGPT: KI-Agent für Betriebe jetzt auch außerhalb der USA",
+  "headline": "ChatGPT öffnet den Business Agent über die USA hinaus: Wer ihn jetzt bauen darf und wer noch warten muss",
+  "metaDesc": "OpenAI öffnet Business Agents im ChatGPT Business Hub für Märkte außerhalb der USA. Wer berechtigt ist, was er kostet und was lokale Betriebe wissen müssen.",
+  "teaser": "OpenAI lässt Onlinehändler und Online-Dienstleister außerhalb der USA einen eigenen Chat-Agenten in ChatGPT anlegen. Welche Länder dazugehören, verrät OpenAI nicht. Für den Laden um die Ecke ist es noch nicht so weit, für den Onlineshop vielleicht schon.",
+  "summary": "OpenAI hat am <strong>25.11.2026</strong> mitgeteilt: Berechtigte <strong>Onlinehändler und Online-Dienstleister</strong> in unterstützten Märkten <strong>außerhalb der USA</strong> können im ChatGPT Business Hub einen <strong>Business Agent</strong> anlegen. Kunden chatten damit über Produkte und Leistungen. Eine Länderliste fehlt, ob Deutschland dabei ist, bleibt offen. Prüfe im Business Hub, ob der Agent-Builder für dich erscheint.",
+  "body": "        <figure>\n          <img src=\"/assets/images/news/chatgpt-business-agents-ausserhalb-usa-2026.webp\" alt=\"Comic: Fahrradhändler neben einem Rad schaut auf ein Handy, in dem sein Shop per Chat antwortet\" width=\"928\" height=\"518\" loading=\"eager\" fetchpriority=\"high\" style=\"border-radius:12px;border:1px solid #1e2240\">\n          <figcaption style=\"font-size:.8rem;color:#7c83aa;margin-top:.5rem\">Onlinehändler können in ChatGPT jetzt selbst mit Kunden chatten.</figcaption>\n        </figure>\n<p>Wer in ChatGPT nach Laufschuhen für breite Füße fragt, kann bei manchen Anbietern seit Kurzem auf „Start chat“ tippen und mit dem Händler sprechen, genauer mit dessen KI. Bisher ging das nur für US-Firmen. Am 25. November 2026 hat OpenAI in einer Produkt-Mail an Werbekunden angekündigt, dass Business Agents über die USA hinaus kommen. Für deutsche Betriebe ist die Nachricht eine halbe: Der Kreis wird größer, aber OpenAI sagt nicht, wo er endet.</p><h2 id=\"was-ist-passiert\">Was hat OpenAI zu den Business Agents angekündigt?</h2><p>In der Mail, die Search Engine Roundtable wörtlich wiedergibt, heißt es: „Berechtigte Onlinehändler und Online-Dienstleister in unterstützten Märkten außerhalb der USA können jetzt einen Business Agent im ChatGPT Business Hub erstellen und veröffentlichen“ (übersetzt). Kunden „können wählen, mit deinem Agenten zu chatten, um mehr über deine Produkte und Leistungen zu erfahren“. Werbekunden, die die Richtlinien erfüllen, können den Agenten zusätzlich als Sponsored Business Agent in eine Kampagne einbinden.</p><p>Der <a href=\"https://help.openai.com/en/articles/20001651-setting-up-a-sponsored-business-agent-in-ads-manager\" rel=\"noopener noreferrer\">Hilfeartikel von OpenAI</a> ergänzt Details: Der Agent wird mit Angaben zum Angebot und mit Verhaltensregeln gefüttert, ChatGPT kann diese Texte aus der Website vorschlagen. Werbekunden sehen keine einzelnen Chats, nur Muster. Für die Werbeversion braucht es eine Kampagne mit dem Ziel Conversion-Optimierung, und Business Hub und Ads Manager synchronisieren sich laut OpenAI noch nicht.</p><h2 id=\"welche-zahlen-gibt-es\">Was kostet der Agent, und ab wann gibt es Auswertungen?</h2><div class=\"statbox\"><div><div class=\"n\">0 €</div><p>zusätzlich pro Chat: Für Agent-Gespräche in Kampagnen gibt es keine eigene Gebühr, es gilt die normale Kampagnenabrechnung (OpenAI Help Center, abgerufen 29.11.2026)</p></div><div><div class=\"n\">25</div><p>Gespräche braucht ein Agent, bevor ein Analyse-Agent die Muster der Kundenfragen genauer auswerten kann (OpenAI Help Center)</p></div><div><div class=\"n\">?</div><p>unterstützte Märkte außerhalb der USA: OpenAI veröffentlicht keine Liste</p></div></div><p>Die 25 Gespräche sind die aufschlussreichste Zahl. Sie zeigen, wofür OpenAI den Agenten verkauft: als Ohr am Kunden. Wer wissen will, was Interessenten vor dem Kauf wirklich fragen, bekommt das hier gesammelt, ohne die Chats im Einzelnen lesen zu dürfen.</p><h2 id=\"wer-gewinnt\">Wer kann den Business Agent jetzt schon nutzen?</h2><p>Im Vorteil sind Betriebe mit Onlineshop oder buchbarem Online-Angebot, also etwa ein Fahrradladen mit Webshop oder ein Coaching-Anbieter mit Terminbuchung. Sie gehören zu den Gruppen, die OpenAI ausdrücklich nennt. Wer zusätzlich einen Produktfeed einbindet, kann seinen Agenten Produkte empfehlen lassen. Der Aufwand ist gering, weil ChatGPT die Beschreibung aus der Website entwirft. Das senkt die Hürde für kleine Händler, die sich keine eigene Chatbot-Entwicklung leisten würden.</p><h2 id=\"wer-verliert\">Wer muss beim ChatGPT-Agenten noch warten?</h2><p>Restaurants, Praxen, Handwerker und Läden ohne Onlineshop nennt OpenAI nicht. Für sie bleibt vorerst das Profil im Business Hub, das wir in der Meldung <a href=\"/news/2026-11-chatgpt-business-hub-gestartet-profil-beanspruchen/\" rel=\"noopener noreferrer\">zum Start des Business Hub</a> beschrieben haben. Hinzu kommt die Unsicherheit beim Land: Ob ein Betrieb aus Dortmund zu den unterstützten Märkten zählt, zeigt sich erst im eigenen Konto. Und wer den Agenten wirbt, gibt die Gesprächsführung an eine KI ab, die nur so gut antwortet wie die Angaben, die man ihr mitgibt.</p><h2 id=\"wie-reagieren\">Was solltest du im ChatGPT Business Hub jetzt tun?</h2><ul><li><strong>Den Betrieb im Business Hub beanspruchen.</strong> Ohne bestätigtes Profil gibt es weder Agent noch Auswertung.</li><li><strong>Nachsehen, ob der Agent-Builder erscheint.</strong> OpenAI schaltet schrittweise frei, das eigene Konto ist die einzige verlässliche Länderprüfung.</li><li><strong>Leistungs-, Support- und Rückgaberegeln auf der Website klären.</strong> OpenAI rät, diese Seiten in den Agenten-Angaben zu verlinken, unklare Regeln werden zu falschen Antworten.</li><li><strong>Vor dem Veröffentlichen testen.</strong> Stell dem Agenten die drei Fragen, die Kunden dir am häufigsten stellen, und prüf jede Antwort.</li></ul><p>OpenAI baut in ChatGPT gerade das, was Google mit dem Unternehmensprofil seit Jahren hat, nur dass hier der Betrieb gleich mitredet.</p>",
+  "fazit": "OpenAI hat Business Agents im ChatGPT Business Hub für Onlinehändler und Online-Dienstleister außerhalb der USA geöffnet, ohne die Länder zu nennen. Beanspruche dein Profil und prüfe im Konto, ob der Agent-Builder für dich schon da ist.",
+  "impact": "Hast du einen Onlineshop oder ein buchbares Online-Angebot, kann dein Betrieb in ChatGPT bald selbst mit Kunden chatten, ob schon in Deutschland, zeigt dein Konto.",
+  "sources": [
+   {
+    "label": "Search Engine Roundtable, ChatGPT Ads New Call-To-Actions, Business Agents Beyond US, 25.11.2026, abgerufen am 29.11.2026",
+    "url": "https://www.seroundtable.com/chatgpt-ads-updates-42623.html"
+   },
+   {
+    "label": "OpenAI Help Center, Setting up a Sponsored Business Agent in Ads Manager, abgerufen am 29.11.2026",
+    "url": "https://help.openai.com/en/articles/20001651-setting-up-a-sponsored-business-agent-in-ads-manager"
+   }
+  ],
+  "keywords": [
+   "ChatGPT Business Agent",
+   "ChatGPT Business Hub Deutschland",
+   "Sponsored Business Agent",
+   "KI-Agent Onlineshop"
+  ],
+  "related": [
+   {
+    "href": "/ratgeber/ki-sichtbarkeit-lokale-unternehmen/",
+    "label": "KI-Sichtbarkeit für lokale Unternehmen"
+   },
+   {
+    "href": "/ki-sichtbarkeits-check/",
+    "label": "KI-Sichtbarkeits-Check"
+   }
+  ],
+  "social": "/assets/images/news/chatgpt-business-agents-ausserhalb-usa-social.jpg",
+  "image": "/assets/images/news/chatgpt-business-agents-ausserhalb-usa-og.webp"
  }
 ]
