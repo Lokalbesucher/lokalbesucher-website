@@ -1,35 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://lokalbesucher.de/news/2026-11-chatgpt-business-agents-ausserhalb-usa/</loc>
+    <loc>https://lokalbesucher.de/news/2026-12-google-profil-buchungspartner-selbst-abschalten/</loc>
     <news:news>
       <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
-      <news:publication_date>2026-12-04T08:00:00+02:00</news:publication_date>
-      <news:title>ChatGPT: KI-Agent für Betriebe jetzt auch außerhalb der USA</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://lokalbesucher.de/news/2026-11-google-local-pack-keine-rezensionen-fehler/</loc>
-    <news:news>
-      <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
-      <news:publication_date>2026-12-04T08:00:00+02:00</news:publication_date>
-      <news:title>Google-Fehler: Local Pack zeigt „Keine Rezensionen“</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://lokalbesucher.de/news/2026-11-meta-muse-ki-agent-grossbritannien-noch-nicht-deutschland/</loc>
-    <news:news>
-      <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
-      <news:publication_date>2026-12-03T08:00:00+02:00</news:publication_date>
-      <news:title>Meta Muse: KI-Agent bucht und kauft, noch nicht hier</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://lokalbesucher.de/news/2026-11-google-ki-uebersichten-quellenauswahl-erklaert/</loc>
-    <news:news>
-      <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
-      <news:publication_date>2026-12-02T08:00:00+02:00</news:publication_date>
-      <news:title>KI-Übersichten: Google erklärt, wen die KI verlinkt</news:title>
+      <news:publication_date>2026-12-07T08:00:00+02:00</news:publication_date>
+      <news:title>Google-Profil: Buchungspartner jetzt selbst abschalten</news:title>
     </news:news>
   </url>
 </urlset>
