@@ -1784,5 +1784,52 @@
   "hubWhat": "Termin- und Reservierungspartner lassen sich im Bereich „Buchungen“ jetzt selbst ein- und ausschalten.",
   "social": "/assets/images/news/google-profil-buchungspartner-selbst-abschalten-social.jpg",
   "image": "/assets/images/news/google-profil-buchungspartner-selbst-abschalten-og.webp"
+ },
+ {
+  "slug": "2026-12-search-console-klicks-ki-uebersichten-ki-modus",
+  "date": "2026-12-08",
+  "platform": "google",
+  "topic": "local-seo",
+  "title": "Search Console zeigt Klicks aus Googles KI-Antworten",
+  "headline": "Endlich messbar: Google zeigt dir, wie viele Klicks aus KI-Übersichten und KI-Modus kommen",
+  "metaDesc": "Seit 01.12.2026 zeigt die Google Search Console Klicks und Klickrate aus KI-Übersichten und KI-Modus. Was die neuen Berichte für lokale Websites bedeuten.",
+  "teaser": "Bislang sah man in der Search Console nur, wie oft die eigene Website in Googles KI-Antworten auftaucht. Seit dem 1. Dezember zeigt Google auch, wie oft dort jemand klickt.",
+  "summary": "Seit dem 1. Dezember 2026 zeigt die <strong>Google Search Console Klicks und Klickrate aus KI-Übersichten und dem KI-Modus</strong>. Laut Google gilt das für Websites weltweit. Abfragegruppen und ein KI-Impressionsanteil folgen schrittweise. Wer eine Website hat, kann jetzt prüfen, ob KI-Antworten Besucher bringen oder nur Sichtbarkeit. Laut Google gilt das für Websites weltweit, also auch für deutsche.",
+  "body": "        <figure>\n          <img src=\"/assets/images/news/search-console-klicks-ki-uebersichten-ki-modus-2026.webp\" alt=\"Comic: Maler am Laptop betrachtet ein Balkendiagramm mit leuchtender Sprechblase\" width=\"928\" height=\"518\" loading=\"eager\" fetchpriority=\"high\" style=\"border-radius:12px;border:1px solid #1e2240\">\n          <figcaption style=\"font-size:.8rem;color:#7c83aa;margin-top:.5rem\">Die Search Console zeigt jetzt, wie viele Klicks aus Googles KI-Antworten kommen.</figcaption>\n        </figure>\n<p>Der Malerbetrieb taucht in der KI-Übersicht auf, wenn jemand nach „Fassade streichen lassen Kosten“ fragt. Ob daraus ein Besuch auf der Website wird, wusste bisher niemand. Google hat seinen Bericht zur generativen KI in der Search Console bisher nur mit Impressionen gefüllt. Am 1. Dezember 2026 hat Google die Klicks nachgeliefert. Damit wird zum ersten Mal sichtbar, ob die KI-Suche für einen Betrieb Kunden bringt oder nur Erwähnungen.</p><h2 id=\"was-ist-passiert\">Was zeigt die Search Console jetzt neu an?</h2><p>Moshe Samet, Product Manager Lead der Search Console, und Hillel Maoz, Engineering Lead für Search-Ecosystem-Tools, haben die Neuerung im Search-Central-Blog beschrieben. Im Leistungsbericht für generative KI-Funktionen stehen jetzt neben den Impressionen auch Klicks und durchschnittliche Klickrate. Der Bericht deckt KI-Übersichten und KI-Modus ab. Im Keyword-Blog schreibt Google: „Ab heute können Websites weltweit Klicks und Klickraten aus den KI-Funktionen der Suche sehen.“ (übersetzt)</p><p>Dazu kommen Abfragegruppen: Google bündelt ähnliche Suchanfragen zu Themen und zeigt, welche Gruppen wachsen oder schrumpfen. Für Gruppen mit mehr als 100 Impressionen zeigt der neue KI-Impressionsanteil, in wie vielen KI-Antworten die eigene Seite verlinkt war. Beides rollt laut Google zunächst nur für einen Teil der Properties aus.</p><p>Google reagiert damit auf einen Vorwurf, der seit Monaten im Raum steht: Die KI-Antworten nehmen Websites Klicks weg. Wer Zahlen veröffentlicht, will diese Debatte selbst prägen.</p><h2 id=\"welche-zahlen-gibt-es\">Welche Zahlen nennt Google zu den KI-Klicks?</h2><div class=\"statbox\"><div><div class=\"n\">1/3</div><p>Fast ein Drittel der Klicks aus KI-Funktionen führt laut Google auf eine Website, die der Nutzer im vergangenen Jahr nicht über die Suche besucht hat (Google Keyword-Blog, 01.12.2026).</p></div><div><div class=\"n\">50 %</div><p>Die Hälfte der Websites mit täglichen KI-Impressionen hat laut Google dort eine höhere Klickrate als in der Suche insgesamt (Google, 01.12.2026).</p></div><div><div class=\"n\">100</div><p>Ab so vielen Impressionen pro Abfragegruppe zeigt die Search Console den KI-Impressionsanteil, in fünf Stufen von 0–20 % bis 80–100 % (Search Central Blog, 01.12.2026).</p></div></div><p>Die Zahl mit dem Drittel ist für lokale Betriebe die interessanteste: KI-Antworten bringen offenbar Besucher, die die Seite vorher nicht kannten. Aber Vorsicht, die Werte stammen von Google selbst und sind nicht unabhängig geprüft. Ob sie für deine Website gelten, zeigt dir jetzt dein eigener Bericht.</p><h2 id=\"wer-gewinnt\">Wer hat von den neuen Daten den größten Nutzen?</h2><p>Betriebe mit Ratgeberinhalten auf der Website: Kostenseiten, Leistungsbeschreibungen, häufige Fragen. Genau diese Inhalte zitieren KI-Antworten. Wer sie hat, sieht jetzt schwarz auf weiß, ob sich die Arbeit lohnt. Auch Agenturen gewinnen, weil sie KI-Sichtbarkeit endlich mit Klicks belegen können statt mit Vermutungen.</p><h2 id=\"wer-verliert\">Wo bleiben lokale Betriebe trotzdem blind?</h2><p>Beim Google-Unternehmensprofil. Die Search Console misst nur Klicks auf die Website. Anrufe, Routenanfragen und Klicks im Local Pack innerhalb der KI-Antwort tauchen hier nicht auf. Ein Handwerker ohne eigene Website oder ohne verifizierte Search-Console-Property sieht von den neuen Daten gar nichts.</p><p>Für lokale Betriebe ist die Search Console damit wertvoller als bisher. Sie war oft ein Werkzeug, das die Agentur einmal eingerichtet und dann vergessen hat. Jetzt liefert sie die einzige offizielle Zahl dazu, ob die KI-Suche Besucher bringt.</p><h2 id=\"wie-reagieren\">Wie nutzt du den neuen Bericht?</h2><ul><li><strong>Die Search Console einrichten.</strong> Ohne verifizierte Property gibt es keine Daten, auch nicht rückwirkend.</li><li><strong>Den Bericht „Generative KI“ im Leistungsbericht öffnen.</strong> Vergleiche die Klickrate dort mit der Klickrate deiner normalen Suche.</li><li><strong>Die Seiten mit KI-Klicks ausbauen.</strong> Wenn eine Kostenseite Klicks aus KI-Antworten bekommt, ergänze Preise, Beispiele und Kontaktmöglichkeiten.</li><li><strong>Abfragegruppen beobachten, sobald sie erscheinen.</strong> Sie zeigen, zu welchen Themen Kunden die KI fragen.</li></ul><p>Hintergrund zur KI-Suche findest du im <a href=\"/ratgeber/ki-sichtbarkeit-lokale-unternehmen/\" rel=\"noopener noreferrer\">Ratgeber KI-Sichtbarkeit für lokale Unternehmen</a>.</p><p>Ob KI-Antworten Kunden bringen, ist ab jetzt keine Glaubensfrage mehr, sondern ein Bericht.</p>",
+  "fazit": "Die Search Console zeigt seit dem 1. Dezember 2026 Klicks und Klickrate aus KI-Übersichten und KI-Modus. Richte sie ein und prüfe, welche Seiten deiner Website in KI-Antworten Besucher gewinnen.",
+  "impact": "Du siehst jetzt, ob Googles KI-Antworten echte Besucher auf deine Website schicken.",
+  "sources": [
+   {
+    "label": "Google Keyword-Blog: Build your audience and measure performance with new Search updates, 01.12.2026, abgerufen am 06.12.2026",
+    "url": "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/"
+   },
+   {
+    "label": "Google Search Central Blog: Search generative AI insights (Moshe Samet, Hillel Maoz), 01.12.2026, abgerufen am 06.12.2026",
+    "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+   },
+   {
+    "label": "Search Engine Roundtable: Google Search Console Generative AI Click, Query & Impression Share Data, 01.12.2026",
+    "url": "https://www.seroundtable.com/google-search-console-generative-ai-data-42650.html"
+   }
+  ],
+  "keywords": [
+   "Search Console KI-Übersichten",
+   "Klicks KI-Modus",
+   "KI-Sichtbarkeit messen",
+   "Search Console generative KI",
+   "Google KI-Antworten Traffic"
+  ],
+  "related": [
+   {
+    "href": "/ratgeber/ki-sichtbarkeit-lokale-unternehmen/",
+    "label": "KI-Sichtbarkeit für lokale Unternehmen"
+   },
+   {
+    "href": "/ki-sichtbarkeits-check/",
+    "label": "KI-Sichtbarkeits-Check"
+   }
+  ],
+  "social": "/assets/images/news/search-console-klicks-ki-uebersichten-ki-modus-social.jpg",
+  "image": "/assets/images/news/search-console-klicks-ki-uebersichten-ki-modus-og.webp"
  }
 ]
