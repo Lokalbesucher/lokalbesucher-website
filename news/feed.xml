@@ -5,9 +5,19 @@
   <link>https://lokalbesucher.de/news/</link>
   <description>Änderungen bei Google, Meta, Apple Maps, Bing Places und KI-Suche, eingeordnet für lokale Unternehmen.</description>
   <language>de-de</language>
-  <lastBuildDate>Tue, 08 Dec 2026 06:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 06:00:00 GMT</lastBuildDate>
   <atom:link href="https://lokalbesucher.de/news/feed.xml" rel="self" type="application/rss+xml"/>
   <image><url>https://lokalbesucher.de/assets/images/og-lokalbesucher.png</url><title>Lokalbesucher News: Lokales Marketing</title><link>https://lokalbesucher.de/news/</link></image>
+  <item>
+    <title>ChatGPT findet Konzerte und Kinos, noch nur in den USA</title>
+    <link>https://lokalbesucher.de/news/2026-12-chatgpt-events-kinoprogramme-usa/</link>
+    <guid isPermaLink="true">https://lokalbesucher.de/news/2026-12-chatgpt-events-kinoprogramme-usa/</guid>
+    <pubDate>Wed, 09 Dec 2026 06:00:00 GMT</pubDate>
+    <author>info@lokalbesucher.de (Tobias Frank)</author>
+    <category>KI-Suche</category>
+    <category>Local SEO</category>
+    <description><![CDATA[OpenAI hat am 30. November und 1. Dezember 2026 zwei Funktionen gestartet: ChatGPT sucht Events in einer Stadt oder Location und Kinovorstellungen in der Nähe und verlinkt auf Ticketanbieter. Beides rollt nur in den USA aus. Woher ChatGPT die Termine bezieht, sagt OpenAI nicht. Für Kinos, Clubs, Theater und Veranstalter in Deutschland ist das eine Vorwarnung, keine akute Pflicht.]]></description>
+  </item>
   <item>
     <title>Search Console zeigt Klicks aus Googles KI-Antworten</title>
     <link>https://lokalbesucher.de/news/2026-12-search-console-klicks-ki-uebersichten-ki-modus/</link>

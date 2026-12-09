@@ -1831,5 +1831,44 @@
   ],
   "social": "/assets/images/news/search-console-klicks-ki-uebersichten-ki-modus-social.jpg",
   "image": "/assets/images/news/search-console-klicks-ki-uebersichten-ki-modus-og.webp"
+ },
+ {
+  "slug": "2026-12-chatgpt-events-kinoprogramme-usa",
+  "date": "2026-12-09",
+  "platform": "ki-suche",
+  "topic": "local-seo",
+  "title": "ChatGPT findet Konzerte und Kinos, noch nur in den USA",
+  "headline": "ChatGPT wird zum Ausgehführer: Konzerte, Comedy und Kinoprogramme – noch nicht in Deutschland",
+  "metaDesc": "OpenAI lässt ChatGPT in den USA nach Events und Kinovorstellungen suchen und auf Ticketanbieter verlinken. Was Veranstalter in Deutschland vorbereiten können.",
+  "teaser": "Wer in den USA ChatGPT fragt, was heute Abend in der Stadt läuft, bekommt Konzerte, Comedy und Kinozeiten samt Ticketlink. In Deutschland gibt es das noch nicht. Veranstalter sollten trotzdem jetzt hinschauen.",
+  "summary": "OpenAI hat am 30. November und 1. Dezember 2026 zwei Funktionen gestartet: <strong>ChatGPT sucht Events in einer Stadt oder Location und Kinovorstellungen in der Nähe</strong> und verlinkt auf Ticketanbieter. Beides rollt nur in den USA aus. Woher ChatGPT die Termine bezieht, sagt OpenAI nicht. Für Kinos, Clubs, Theater und Veranstalter in Deutschland ist das eine Vorwarnung, keine akute Pflicht.",
+  "body": "        <figure>\n          <img src=\"/assets/images/news/chatgpt-events-kinoprogramme-usa-2026.webp\" alt=\"Comic: Frau auf dem Sofa, aus ihrem Handy-Chat springen eine Kino- und eine Konzertkarte\" width=\"928\" height=\"518\" loading=\"eager\" fetchpriority=\"high\" style=\"border-radius:12px;border:1px solid #1e2240\">\n          <figcaption style=\"font-size:.8rem;color:#7c83aa;margin-top:.5rem\">In den USA sucht ChatGPT jetzt Events und Kinovorstellungen samt Ticketlink.</figcaption>\n        </figure>\n<p>Freitagabend, die Frage „Was läuft heute in Dortmund?“ geht nicht mehr an Google, sondern an einen Chatbot. In den USA ist das seit dieser Woche Alltag. OpenAI hat ChatGPT beigebracht, Konzerte, Sportereignisse, Comedy und Theater in einer Stadt zu finden und auf Ticketanbieter zu verlinken. Einen Tag später kamen Kinoprogramme dazu. Für lokale Veranstalter verschiebt sich damit die Frage, wo Menschen ihren Abend planen.</p><h2 id=\"was-ist-passiert\">Was hat OpenAI in ChatGPT eingebaut?</h2><p>Laut den offiziellen Release Notes kann ChatGPT seit dem 30. November 2026 nach Konzerten, Sport, Comedy und Theater in einer Stadt oder an einem Veranstaltungsort suchen und auf Ticketanbieter verlinken. Am 1. Dezember folgte die Kinosuche: ChatGPT findet Filme in der Nähe, vergleicht Kinos und Vorstellungszeiten und öffnet Ticketlinks. Tickets kauft ChatGPT dabei nicht selbst. Beide Funktionen rollen schrittweise in den USA aus. Am selben Tag startete dort auch der Kauf digitaler Geschenkkarten direkt in ChatGPT.</p><p>Woher ChatGPT die Termine bezieht, schreibt OpenAI in den Release Notes nicht. Klar ist nur die Richtung: ChatGPT will Fragen beantworten, die bisher bei Google Maps, Kino-Apps und Ticketportalen landeten.</p><h2 id=\"welche-zahlen-gibt-es\">Wie weit ist der Start schon?</h2><div class=\"statbox\"><div><div class=\"n\">30.11.</div><p>Start der Event-Suche in ChatGPT, schrittweise in den USA (OpenAI Release Notes, 30.11.2026).</p></div><div><div class=\"n\">01.12.</div><p>Start der Kino- und Vorstellungssuche, ebenfalls nur USA, ohne Ticketkauf in ChatGPT (OpenAI Release Notes, 01.12.2026).</p></div><div><div class=\"n\">?</div><p>Wann die Funktionen nach Deutschland kommen und wie viele Nutzer sie haben, veröffentlicht OpenAI nicht.</p></div></div><p>Zwei lokale Funktionen an zwei Tagen zeigen das Tempo. OpenAI baut ChatGPT gezielt zur Anlaufstelle für Entscheidungen vor Ort aus, nach dem Unternehmensprofil im November jetzt für die Freizeit. Ein Datum für Europa fehlt, die Richtung ist trotzdem eindeutig.</p><p>Für Deutschland heißt das vorerst: beobachten, nicht umbauen. OpenAI rollt neue lokale Funktionen bisher fast immer zuerst in den USA aus. Wer heute ein Kino, eine Bühne oder eine Eventlocation betreibt, gewinnt mit einer sauber gepflegten Website trotzdem schon jetzt, weil auch Google und andere KI-Suchen diese Daten lesen.</p><h2 id=\"wer-gewinnt\">Wer profitiert, wenn die Funktion kommt?</h2><p>Ticketanbieter, die ChatGPT verlinkt, und Veranstalter, deren Termine sauber und maschinenlesbar im Netz stehen. Wer seine Veranstaltungen nur als Bild auf Instagram postet, gibt einer KI wenig zum Lesen. Wer sie als Text mit Datum, Uhrzeit, Ort und Ticketlink veröffentlicht, dürfte bessere Chancen haben, gefunden zu werden.</p><h2 id=\"wer-verliert\">Wen trifft es, wenn ChatGPT den Abend plant?</h2><p>Kleine Kinos, Kleinkunstbühnen, Bars mit Livemusik und Vereine, deren Programm nirgends strukturiert auftaucht. Sie riskieren, in der Antwort zu fehlen, während große Ketten mit gepflegten Datenquellen erscheinen. Auch Stadtportale und Veranstaltungskalender verlieren, wenn die Frage gar nicht mehr bei ihnen ankommt.</p><h2 id=\"wie-reagieren\">Wie bereitest du dich in Deutschland darauf vor?</h2><ul><li><strong>Termine als Text veröffentlichen.</strong> Datum, Uhrzeit, Ort und Preis gehören auf die eigene Website, nicht nur in ein Bild.</li><li><strong>Veranstaltungen mit strukturierten Daten auszeichnen.</strong> Das Event-Markup hilft Suchmaschinen schon heute, deine Termine zu verstehen.</li><li><strong>Ticketlinks konsistent halten.</strong> Ein Ticketanbieter und ein Link pro Termin machen es jeder Suchmaschine leichter.</li><li><strong>Selbst testen.</strong> Frag ChatGPT nach deinem Ort und deiner Branche und prüfe, ob du in den Antworten vorkommst.</li></ul><p>Wie KI-Suchen lokale Betriebe auswählen, erklärt unser <a href=\"/ratgeber/ki-sichtbarkeit-lokale-unternehmen/\" rel=\"noopener noreferrer\">Ratgeber KI-Sichtbarkeit</a>.</p><p>Wer seinen Spielplan nur als Plakat zeigt, spielt für eine KI vor leerem Saal.</p>",
+  "fazit": "ChatGPT sucht in den USA jetzt Events und Kinovorstellungen und verlinkt auf Tickets, Deutschland folgt zu einem unbekannten Termin. Veröffentliche deine Termine schon jetzt als Text mit Datum, Ort und Ticketlink.",
+  "impact": "Noch nicht in Deutschland: Wer Veranstaltungen anbietet, sollte seine Termine jetzt so veröffentlichen, dass eine KI sie lesen kann.",
+  "sources": [
+   {
+    "label": "OpenAI: ChatGPT Release Notes, Einträge vom 30.11.2026 und 01.12.2026, abgerufen am 06.12.2026",
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+   }
+  ],
+  "keywords": [
+   "ChatGPT Events",
+   "ChatGPT Kino",
+   "KI-Suche Veranstaltungen",
+   "ChatGPT lokale Suche",
+   "Veranstaltungen KI-Sichtbarkeit"
+  ],
+  "related": [
+   {
+    "href": "/ratgeber/ki-sichtbarkeit-lokale-unternehmen/",
+    "label": "KI-Sichtbarkeit für lokale Unternehmen"
+   },
+   {
+    "href": "/ki-sichtbarkeits-check/",
+    "label": "KI-Sichtbarkeits-Check"
+   }
+  ],
+  "social": "/assets/images/news/chatgpt-events-kinoprogramme-usa-social.jpg",
+  "image": "/assets/images/news/chatgpt-events-kinoprogramme-usa-og.webp"
  }
 ]
