@@ -76,14 +76,16 @@ export async function ssoAuthorized(request, env) {
   if (t) {
     const d = await ssoVerify(env.SSO_SECRET, t);
     if (d && d.aud === 'ki') {
-      const v = await ssoSign(env.SSO_SECRET, { email: d.email, exp: Date.now() + 24 * 3600 * 1000 });
+      /* aud im Cookie: sonst ließe sich jedes andere mit SSO_SECRET signierte Cookie (Reporting, Decks) hier verwenden (Check 10.12.2026) */
+      const v = await ssoSign(env.SSO_SECRET, { aud: 'ki-sitzung', email: d.email, exp: Date.now() + 24 * 3600 * 1000 });
       return `${SSO_COOKIE}=${v}; Path=/ki-sichtbarkeits-check; Max-Age=86400; HttpOnly; Secure; SameSite=Lax`;
     }
     return null;
   }
   const m = (request.headers.get('Cookie') || '').match(new RegExp('(?:^|;\\s*)' + SSO_COOKIE + '=([^;]+)'));
   if (!m) return null;
-  return (await ssoVerify(env.SSO_SECRET, decodeURIComponent(m[1]))) ? true : null;
+  const d = await ssoVerify(env.SSO_SECRET, decodeURIComponent(m[1]));
+  return d && d.aud === 'ki-sitzung' ? true : null;
 }
 
 export function authorized(request, env) {
@@ -97,6 +99,18 @@ export function authorized(request, env) {
   return safeEqual(pw, env.KI_ADMIN_PASSWORD);
 }
 
+/* Basic Auth mit Bremse: höchstens 20 falsche Passwörter je IP und Stunde, danach wird nicht mehr geprüft (Check 10.12.2026) */
+export async function basicOk(request, env) {
+  if (!(request.headers.get('Authorization') || '').startsWith('Basic ')) return false;
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  const k = env.AI_CHECK_KV && ip ? 'rl:kiadmin:' + ip + ':' + new Date().toISOString().slice(0, 13) : null;
+  const n = k ? +(await env.AI_CHECK_KV.get(k)) || 0 : 0;
+  if (n >= 20) return false;
+  if (authorized(request, env)) return true;
+  if (k) await env.AI_CHECK_KV.put(k, String(n + 1), { expirationTtl: 3700 });
+  return false;
+}
+
 /* Berliner Zeit, kurz: 12.09.26 18:42 */
 function fmtDate(iso) {
   if (!iso) return '';
@@ -107,7 +121,9 @@ function fmtDate(iso) {
 
 function csv(rows, columns) {
   const cell = (v) => {
-    const s = String(v == null ? '' : v);
+    let s = String(v == null ? '' : v);
+    /* Formel-Schutz für Excel: Felder von außen, die mit = + - @ beginnen, als Text kennzeichnen (Check 10.12.2026) */
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
     return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   };
   const lines = [columns.join(';')];
@@ -269,13 +285,13 @@ export async function onRequestGet({ request, env }) {
     const clean = new URL(request.url); clean.searchParams.delete('sso');
     return new Response(null, { status: 302, headers: { Location: clean.pathname + clean.search, 'Set-Cookie': sso, 'Cache-Control': 'no-store' } });
   }
-  if (!sso && !authorized(request, env)) return deny();
+  if (!sso && !(await basicOk(request, env))) return deny();
   if (!env.KI_DB) {
     return new Response('KI_DB-Binding fehlt (wrangler.toml).', { status: 503, headers: { 'Cache-Control': 'no-store' } });
   }
   const url = new URL(request.url);
   const exp = url.searchParams.get('export');
-  const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
+  const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff' };
 
   try {
     if (exp === 'checks' || exp === 'leads' || exp === 'newsletter') {

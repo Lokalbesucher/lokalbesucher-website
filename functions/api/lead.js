@@ -17,6 +17,11 @@
 
 import { logLead, markLeadDelivery } from '../_lib/kilog.js';
 import { crmLead } from '../_lib/crm.js';
+import { zuViele } from '../_lib/limit.js';
+
+/* Höchstens so viele Anfragen je IP und Stunde (Check 10.12.2026). Darüber 429: lead.js im Browser fällt dann auf
+   den Mail-Link zurück, eine echte Anfrage geht also nicht verloren; Skripte fluten aber weder CRM noch Postfach. */
+const MAX_JE_STUNDE = 10;
 
 /* Seit 30.11.2026 keine Weiterleitung an GoHighLevel/Zapier mehr (Tobias: „alles in mein CRM, nichts mehr in GHL“).
    Jede Anfrage: Protokoll (KI_DB.leads) + Admin-CRM (events) + Sofort-Mail, siehe _lib/crm.js. */
@@ -41,6 +46,7 @@ export async function onRequestPost(ctx) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     return json({ ok: false, reason: 'bad-payload' }, 400);
   }
+  if (await zuViele(env, request, 'lead', MAX_JE_STUNDE)) return json({ ok: false, reason: 'limit' }, 429);
 
   /* Historisch gewachsen: manche Formulare schicken "Google Business Agentur",
      andere "google-business-agentur". Beides muss dasselbe Ziel treffen. */

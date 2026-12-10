@@ -6,7 +6,8 @@
  */
 const FREI = ['/docs/news-regeln.md', '/docs/news-routine.md'];
 const ORDNER = ['/docs/', '/scripts/', '/migrations/', '/tmp/', '/.github/', '/functions/', '/node_modules/'];
-const DATEIEN = ['/claude.md', '/wrangler.toml', '/package.json', '/package-lock.json', '/.gitignore'];
+/* /p-daten/liste.json nennt alle Präsentationen (= Namen von Interessenten); die Admin-Seite liest sie über env.ASSETS, nicht über diese Route */
+const DATEIEN = ['/claude.md', '/wrangler.toml', '/package.json', '/package-lock.json', '/.gitignore', '/p-daten/liste.json'];
 
 export function gesperrt(pfad) {
   const p = decodeURIComponent(pfad).toLowerCase();

@@ -25,13 +25,17 @@ async function anmelden(request, env, ctx) {
   const f = await request.formData().catch(() => null);
   if (!f) return fehlt();
   const slug = text(f.get('slug'), 80), name = text(f.get('name'), 80), email = text(f.get('email'), 200).toLowerCase();
-  if (!slugOk(slug) || !(await deck(env, request, slug))) return fehlt();
+  const d0 = slugOk(slug) ? await deck(env, request, slug) : null;
+  /* Vorschau mit gemeinsamem Passwort: keine Anmeldung per Mail, sonst wäre das Passwort umgangen (Check 10.12.2026) */
+  if (!d0 || d0.meta.pw) return fehlt();
   if (name.length < 2 || !MAIL_RE.test(email)) return tuer(formular(slug, { fehler: 'Bitte Name und eine gültige E-Mail-Adresse eintragen.', name, email }), { status: 400 });
   const d = await db(env);
   const ip = request.headers.get('CF-Connecting-IP') || '';
   const seit = spaeter(-3600);
-  const z = await d.prepare('SELECT SUM(email = ?) AS m, SUM(ip = ?) AS i FROM deck_logins WHERE created_at > ?').bind(email, ip, seit).first();
-  if ((z && z.m >= 5) || (z && ip && z.i >= 20)) return tuer(formular(slug, { fehler: 'Zu viele Versuche. Bitte in einer Stunde noch einmal probieren.', name, email }), { status: 429 });
+  /* Mail-Bremse: je Adresse 3 pro Stunde und 8 pro Tag, je IP 20, insgesamt 100 pro Stunde (Check 10.12.2026: vorher 5 je Adresse) */
+  const z = await d.prepare("SELECT SUM(email = ? AND created_at > ?) AS m, SUM(email = ?) AS t, SUM(ip = ? AND created_at > ?) AS i, SUM(created_at > ? AND email != 'passwort') AS g FROM deck_logins WHERE created_at > ?")
+    .bind(email, seit, email, ip, seit, seit, spaeter(-86400)).first();
+  if ((z && z.m >= 3) || (z && z.t >= 8) || (z && ip && z.i >= 20) || (z && z.g >= 100)) return tuer(formular(slug, { fehler: 'Zu viele Versuche. Bitte in einer Stunde noch einmal probieren.', name, email }), { status: 429 });
   const roh = token();
   await d.prepare('INSERT INTO deck_logins (token_hash, slug, name, email, ip, created_at, expires_at) VALUES (?,?,?,?,?,?,?)')
     .bind(await hash(roh), slug, name, email, ip, jetzt(), spaeter(3600)).run();
@@ -56,7 +60,9 @@ async function loginEinloesen(request, env) {
   const h = await hash(roh);
   const l = await d.prepare('SELECT slug, name, email FROM deck_logins WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?').bind(h, jetzt()).first();
   if (!l) return tuer(`<p class="kk">Persönliche Präsentation</p><h1>Dieser Link ist abgelaufen.</h1><p>Login-Links gelten eine Stunde und funktionieren einmal. Fordere einfach einen neuen an.</p>`, { status: 410 });
-  await d.prepare('UPDATE deck_logins SET used_at = ? WHERE token_hash = ?').bind(jetzt(), h).run();
+  /* nur einlösen, wenn genau diese Anfrage den Link verbraucht (zwei gleichzeitige POSTs → nur einer gewinnt) */
+  const u = await d.prepare('UPDATE deck_logins SET used_at = ? WHERE token_hash = ? AND used_at IS NULL').bind(jetzt(), h).run();
+  if (u && u.meta && u.meta.changes === 0) return fehlt();
   return weiter(`/p/${l.slug}/`, await sitzungAnlegen(env, { name: l.name, email: l.email, quelle: 'login' }));
 }
 
@@ -68,7 +74,8 @@ async function einladungEinloesen(request, env) {
   const e = await d.prepare('SELECT token, slug, name, email, geraete FROM deck_einladungen WHERE token = ? AND expires_at > ?').bind(tok, jetzt()).first();
   if (!e) return fehlt();
   if (e.geraete >= MAX_GERAETE) return weiter(`/p/${e.slug}/`);
-  await d.prepare('UPDATE deck_einladungen SET geraete = geraete + 1 WHERE token = ?').bind(tok).run();
+  const u = await d.prepare('UPDATE deck_einladungen SET geraete = geraete + 1 WHERE token = ? AND geraete < ?').bind(tok, MAX_GERAETE).run();
+  if (u && u.meta && u.meta.changes === 0) return weiter(`/p/${e.slug}/`);
   return weiter(`/p/${e.slug}/`, await sitzungAnlegen(env, { name: e.name, email: e.email, quelle: 'einladung', einladung: tok }));
 }
 
@@ -102,7 +109,7 @@ async function messen(request, env, ctx) {
   const b = await d.prepare('SELECT id, slug, titel, name, email, signal FROM deck_besuche WHERE id = ? AND session = ?').bind(j.b, s.id_hash).first();
   if (!b) return leer();
   const st = []; let summe = 0;
-  for (const [k, v] of Object.entries(j.s).slice(0, 200)) {
+  for (const [k, v] of Object.entries(j.s).slice(0, 60)) {
     const i = parseInt(k, 10), sek = Math.min(Math.max(Number(v && v.s) || 0, 0), 120);
     if (!(i >= 0 && i < 500) || !sek) continue;
     summe += sek;
@@ -133,6 +140,12 @@ async function zeigen(request, env, ctx, url, slug, pfad) {
   let s = await sitzung(env, request);
   /* Eine Passwort-Sitzung gilt nur für die Vorschau, für die das Passwort eingegeben wurde. */
   if (s && String(s.quelle).startsWith('passwort:') && s.quelle !== 'passwort:' + slug) s = null;
+  /* Vorschau mit Passwort: nur die Passwort-Sitzung dieser Vorschau, interne Adressen und persönliche Links für genau dieses Deck
+     (vorher öffnete jede Login-Sitzung eines anderen Decks auch die Passwort-Vorschau, Check 10.12.2026) */
+  if (s && d0.meta.pw && s.quelle !== 'passwort:' + slug && !intern(s.email)) {
+    const e = s.einladung ? await (await db(env)).prepare('SELECT slug FROM deck_einladungen WHERE token = ?').bind(s.einladung).first() : null;
+    if (!e || e.slug !== slug) s = null;
+  }
   const start = pfad === '' || pfad === 'index.html';
   const k = url.searchParams.get('k');
   if (start && k && /^[a-f0-9]{48}$/.test(k)) {

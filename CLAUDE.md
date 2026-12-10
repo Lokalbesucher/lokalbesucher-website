@@ -324,6 +324,14 @@ Verlauf in `data.chat`). Limit 40 Nachrichten je IP/Tag, 600 gesamt (KV). Lage: 
 ausgeblendet solange der Cookie-Banner offen ist. Fakten im Systemprompt bei Preis-/Produktänderungen mitziehen.
 Datenschutz §10a „Chat“.
 
+### Sicherheits-Check (10.12.2026, Branch `nacht/checkup`)
+- **Mengenbremsen je IP und Stunde** (`functions/_lib/limit.js`, KV `AI_CHECK_KV`): `/api/lead` 10, `/api/weihnachtsservice` 10. Darüber 429, `lead.js` im Browser parkt die Anfrage dann und bietet den Mail-Link an. `/api/chat` antwortet ohne KV mit 503 (sonst gäbe es keine Grenze für Claude).
+- **Präsentationen mit Passwort** lassen sich nicht mehr per Mail-Anmeldung oder mit der Sitzung eines anderen Decks öffnen; es gelten nur das Passwort, persönliche Links für genau dieses Deck und @lokalbesucher.de. Login-Link per Mail: je Adresse 3/Stunde und 8/Tag, insgesamt 100/Stunde. Einmal-Links und Gerätezähler werden atomar verbraucht.
+- `/p-daten/liste.json` ist gesperrt (Middleware + `_routes.json`), die Auswertung liest sie über `env.ASSETS`.
+- **KI-Admin:** SSO-Cookie `lb_ki_sso` trägt `aud: 'ki-sitzung'` (alte Cookies gelten nicht mehr, einmal neu aus dem Admin öffnen); Basic Auth höchstens 20 Fehlversuche je IP und Stunde (`basicOk`); `X-Frame-Options: DENY`; CSV-Zellen mit `= + - @` am Anfang bekommen ein `'` davor.
+- Deck-Tür sendet `X-Frame-Options: SAMEORIGIN`. Formularfelder überschreiben `quelle`/`formular` im CRM nicht mehr; Betreffzeilen ohne Zeilenumbruch.
+- Test ohne Cloudflare: `node --test scripts/test-sicherheit.mjs`.
+
 ### Interne Dateien sperren (seit 2026-11-11)
 Pages veröffentlicht das ganze Repo (`pages_build_output_dir = "."`). Bis 11.11.2026 waren deshalb `CLAUDE.md`, `docs/`, `scripts/`, `migrations/`, `tmp/`, `.github/`, `wrangler.toml` und `package.json` öffentlich abrufbar. Jetzt gibt `functions/_middleware.js` dort 404 (Seite `404.html`, `noindex`). **Ausnahme:** `docs/news-regeln.md` und `docs/news-routine.md` bleiben erreichbar (mit `X-Robots-Tag: noindex`), weil die News-Routine sie per curl von der Live-Seite liest. Die Middleware läuft nur auf den Pfaden in `_routes.json` – **neue Function-Pfade oder neue interne Ordner dort eintragen**, sonst läuft die Function nicht bzw. der Ordner ist öffentlich. Achtung: Das GitHub-Repo selbst ist öffentlich, dort ist alles weiter lesbar.
 

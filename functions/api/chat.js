@@ -81,7 +81,9 @@ export async function onRequestPost({ request, env }) {
   /* Begrenzung je IP (gehasht über den Tag) und gesamt */
   const tag = new Date().toISOString().slice(0, 10), ip = request.headers.get('CF-Connecting-IP') || '';
   const ipKey = 'chat:ip:' + tag + ':' + (await sha(ip + tag)).slice(0, 16), gKey = 'chat:g:' + tag;
-  if (env.AI_CHECK_KV) {
+  /* ohne KV gäbe es keine Grenze für die bezahlten Claude-Aufrufe: dann lieber gar kein Chat (Check 10.12.2026) */
+  if (!env.AI_CHECK_KV) return json({ ok: false, antwort: 'Der Chat ist gerade nicht verfügbar. Schreib uns gern per WhatsApp: +49 151 22358883.' }, 503);
+  {
     const [a, g] = await Promise.all([env.AI_CHECK_KV.get(ipKey), env.AI_CHECK_KV.get(gKey)]).then((x) => x.map((v) => parseInt(v || '0', 10)));
     if (a >= IP_TAG || g >= GESAMT_TAG) return json({ ok: false, antwort: 'Für heute ist der Chat ausgelastet. Schreib uns gern per WhatsApp: +49 151 22358883.' }, 429);
     await Promise.all([env.AI_CHECK_KV.put(ipKey, String(a + 1), { expirationTtl: 172800 }), env.AI_CHECK_KV.put(gKey, String(g + 1), { expirationTtl: 172800 })]);

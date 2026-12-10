@@ -10,10 +10,10 @@
  *                                Sitzungen über persönliche Links abmelden, Gerätezähler der Links auf 0
  * Liste der Präsentationen: /p-daten/liste.json (schreibt lokalbesucher-tools/decks/veroeffentlichen.mjs).
  */
-import { deny, authorized, ssoVerify, ssoSign } from '../admin.js';
+import { deny, basicOk, ssoVerify, ssoSign } from '../admin.js';
 import { SITE, MAIL_RE, esc, token, jetzt, spaeter, slugOk, db, deck, mail, mailRahmen, knopf, einladungenUebernehmen } from '../../_lib/decks.js';
 
-const kopf = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Type': 'text/html;charset=utf-8' };
+const kopf = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Type': 'text/html;charset=utf-8', 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff' };
 const text = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
 const zeit = (iso) => { if (!iso) return ''; const d = new Date(iso.replace(' ', 'T') + 'Z'); return isNaN(d) ? esc(iso) : d.toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }); };
 const dauer = (s) => { s = Math.round(s || 0); return s >= 60 ? `${Math.floor(s / 60)} Min ${String(s % 60).padStart(2, '0')} Sek` : `${s} Sek`; };
@@ -34,7 +34,7 @@ async function zugang(request, env) {
       if (d && d.aud === 'decks') return null;
     }
   }
-  return authorized(request, env) ? null : deny();
+  return (await basicOk(request, env)) ? null : deny();
 }
 
 async function liste(env, request) {

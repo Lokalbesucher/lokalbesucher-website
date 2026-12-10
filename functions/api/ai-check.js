@@ -161,6 +161,8 @@ export async function onRequestPost(ctx) {
 
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, reason: 'bad-json' }, 400); }
+  /* null, Zahlen o. ä. statt Text: 400 statt 500 (Check 10.12.2026), bevor die Zähler hochgehen */
+  if (!body || typeof body !== 'object' || typeof body.company !== 'string' || typeof body.city !== 'string') return json({ ok: false, reason: 'bad-payload' }, 400);
   const company = norm(body.company);
   const city = norm(body.city);
   const industry = norm(body.industry).slice(0, 60);

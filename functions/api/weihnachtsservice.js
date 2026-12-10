@@ -15,6 +15,7 @@ const MAX_BODY = 32 * 1024;
 const json = (obj, status) => new Response(JSON.stringify(obj), {
   status, headers: { 'Content-Type': 'application/json;charset=utf-8', 'Cache-Control': 'no-store' }
 });
+import { zuViele, zeile } from '../_lib/limit.js';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 
@@ -30,6 +31,8 @@ export async function onRequestPost(ctx) {
 
   /* Honeypot: Bots füllen das versteckte Feld aus */
   if (d.website) return json({ ok: true }, 200);
+  /* höchstens 10 Anfragen je IP und Stunde (Check 10.12.2026); darüber bietet die Seite den Mail-Link an */
+  if (await zuViele(env, request, 'weihnacht', 10)) return json({ ok: false, reason: 'limit' }, 429);
 
   const c = {
     firma: str(d.firma, 120), name: str(d.name, 120), mail: str(d.mail, 160),
@@ -73,7 +76,7 @@ ${c.msg ? `<p style="margin:18px 0 6px;font-weight:bold">Nachricht</p><p style="
         from: env.MAIL_FROM || 'Lokalbesucher <bestellung@lokalisto.de>',
         to: [env.MAIL_TO || 'info@lokalbesucher.de'],
         reply_to: c.mail,
-        subject: `Weihnachtsservice: ${c.firma}${c.total ? ' · ca. ' + eur(c.total) : ''}`,
+        subject: zeile(`Weihnachtsservice: ${c.firma}${c.total ? ' · ca. ' + eur(c.total) : ''}`),
         html,
         text: `Neue Anfrage Weihnachtsservice\n\n${c.firma}\n${c.name}\n${c.mail}\n${c.tel}\n\n${text}${c.total ? '\n\nWarenbudget: ca. ' + eur(c.total) : ''}${c.msg ? '\n\nNachricht:\n' + c.msg : ''}`
       })

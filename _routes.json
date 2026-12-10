@@ -8,7 +8,8 @@
     "/newsletter/bestaetigen", "/newsletter/bestaetigen/*",
     "/CLAUDE.md", "/claude.md", "/wrangler.toml", "/package.json", "/package-lock.json", "/.gitignore",
     "/docs", "/docs/*", "/scripts", "/scripts/*", "/migrations", "/migrations/*", "/tmp", "/tmp/*",
-    "/.github", "/.github/*", "/functions", "/functions/*", "/node_modules", "/node_modules/*"
+    "/.github", "/.github/*", "/functions", "/functions/*", "/node_modules", "/node_modules/*",
+    "/p-daten/liste.json"
   ],
   "exclude": []
 }

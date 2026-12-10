@@ -17,7 +17,7 @@ const TAGE = 86400;
 const te = new TextEncoder(), td = new TextDecoder();
 const unb64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 
-export const kopf = (extra = {}) => ({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', ...extra });
+export const kopf = (extra = {}) => ({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'SAMEORIGIN', ...extra });
 export async function hash(s) {
   const b = await crypto.subtle.digest('SHA-256', te.encode(String(s)));
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -114,7 +114,7 @@ export async function sitzung(env, request) {
   if (!m) return null;
   const d = await db(env);
   const id = await hash(m[1]);
-  const s = await d.prepare('SELECT id_hash, name, email, quelle FROM deck_sessions WHERE id_hash = ? AND expires_at > ?').bind(id, jetzt()).first();
+  const s = await d.prepare('SELECT id_hash, name, email, quelle, einladung FROM deck_sessions WHERE id_hash = ? AND expires_at > ?').bind(id, jetzt()).first();
   return s || null;
 }
 export async function sitzungAnlegen(env, { name, email, quelle, einladung }) {

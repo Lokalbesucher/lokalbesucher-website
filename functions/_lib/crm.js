@@ -13,7 +13,8 @@ export async function crmLead(env, request, data, source) {
   const page = s(request.headers.get('Referer'));
   const extra = {};
   for (const [k, v] of Object.entries(data)) if (!['name', 'email', 'phone', 'telefon', 'tel', 'company', 'companyName', 'firma', 'cf-turnstile-response', 'turnstile'].includes(k) && v != null && v !== '') extra[k] = typeof v === 'string' ? v.slice(0, k === 'chat' ? 6000 : 1000) : v;
-  const d = { quelle: 'website', formular: source, ...extra };
+  /* feste Felder zuletzt: Formularfelder dürfen quelle/formular nicht überschreiben (Check 10.12.2026) */
+  const d = { ...extra, quelle: 'website', formular: source };
   let id = null;
   if (env.ADMIN_DB) {
     try {
@@ -31,7 +32,7 @@ export async function crmLead(env, request, data, source) {
     try {
       const rm = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ from: 'Lokalbesucher Website <anfrage@send.lokalbesucher.de>', to: [env.MAIL_TO || 'info@lokalbesucher.de'], reply_to: email || undefined,
-          subject: `Neue Anfrage über die Website: ${firma || name || email || tel}`,
+          subject: `Neue Anfrage über die Website: ${firma || name || email || tel}`.replace(/[\r\n]+/g, ' '),
           html: `<div style="font:15px/1.5 Arial,sans-serif;color:#14243d"><p>Neue Anfrage über das Formular <b>${esc(source)}</b> auf lokalbesucher.de.</p><table>${zeilen}</table><p><a href="${link}" style="display:inline-block;background:#ffbd59;color:#14243d;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700">Im CRM öffnen</a></p></div>` }) });
       mail = rm.ok; if (!rm.ok) console.log('crm-mail', rm.status, (await rm.text()).slice(0, 200));
     } catch (e) { console.log('crm-mail', String(e).slice(0, 200)); }
