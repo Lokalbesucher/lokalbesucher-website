@@ -5,9 +5,29 @@
   <link>https://lokalbesucher.de/news/</link>
   <description>Änderungen bei Google, Meta, Apple Maps, Bing Places und KI-Suche, eingeordnet für lokale Unternehmen.</description>
   <language>de-de</language>
-  <lastBuildDate>Wed, 09 Dec 2026 06:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 06:00:00 GMT</lastBuildDate>
   <atom:link href="https://lokalbesucher.de/news/feed.xml" rel="self" type="application/rss+xml"/>
   <image><url>https://lokalbesucher.de/assets/images/og-lokalbesucher.png</url><title>Lokalbesucher News: Lokales Marketing</title><link>https://lokalbesucher.de/news/</link></image>
+  <item>
+    <title>Meta Muse startet in Deutschland, auch in WhatsApp</title>
+    <link>https://lokalbesucher.de/news/2026-12-meta-muse-startet-in-deutschland/</link>
+    <guid isPermaLink="true">https://lokalbesucher.de/news/2026-12-meta-muse-startet-in-deutschland/</guid>
+    <pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+    <author>info@lokalbesucher.de (Tobias Frank)</author>
+    <category>Meta</category>
+    <category>Social Media</category>
+    <description><![CDATA[Meta hat den KI-Agenten Muse am 7. Dezember 2026 in Deutschland gestartet, für alle ab 18 Jahren in iOS, Android, muse.ai und WhatsApp. Muse öffnet Browser, füllt Formulare aus und kauft nach Freigabe ein. Unsere Meldung vom 3. Dezember nannte Deutschland noch als Land ohne Muse. Prüfe, ob deine Buchung ohne Telefon funktioniert.]]></description>
+  </item>
+  <item>
+    <title>Bing: KI-Anzeigen kaum noch von Antworten zu trennen</title>
+    <link>https://lokalbesucher.de/news/2026-12-bing-ki-modus-anzeigen-kaum-erkennbar/</link>
+    <guid isPermaLink="true">https://lokalbesucher.de/news/2026-12-bing-ki-modus-anzeigen-kaum-erkennbar/</guid>
+    <pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+    <author>info@lokalbesucher.de (Tobias Frank)</author>
+    <category>Bing Places</category>
+    <category>Werbeanzeigen</category>
+    <description><![CDATA[Seit Ende November 2026 zeigt Bing Anzeigen im KI-Modus ohne sichtbaren Rahmen, sie gehen optisch in der Antwort auf. Am 4. Dezember bestätigte Microsoft außerdem, dass das Targeting im KI-Modus noch Fehler macht. Anzeigen in KI-Übersichten laufen laut Microsoft in allen Märkten außer China. Wer Microsoft Ads schaltet, sollte Suchbegriffe und Ausschlüsse prüfen.]]></description>
+  </item>
   <item>
     <title>ChatGPT findet Konzerte und Kinos, noch nur in den USA</title>
     <link>https://lokalbesucher.de/news/2026-12-chatgpt-events-kinoprogramme-usa/</link>
