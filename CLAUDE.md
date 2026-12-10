@@ -323,6 +323,11 @@ Start erst nach Klick „Chat starten“ mit Hinweis (KI, Anthropic USA, keine C
 Verlauf in `data.chat`). Limit 40 Nachrichten je IP/Tag, 600 gesamt (KV). Lage: Desktop über dem WhatsApp-Knopf, Handy daneben,
 ausgeblendet solange der Cookie-Banner offen ist. Fakten im Systemprompt bei Preis-/Produktänderungen mitziehen.
 Datenschutz §10a „Chat“.
+**Seit 10.12.2026 (Branch nacht/locally, noch nicht live) heißt der Chat Locally:** blauer Pin mit Animation (wie `lokalbesucher-tools/admin/src/locally-look.js`),
+Gelb nur für Knöpfe. Steht im Admin unter `/admin/locally` der Schalter „Website-Chat“ an (`ADMIN_DB.settings.locally_schalter`), nimmt
+`functions/api/chat.js` das freigegebene Wissen und die Regeln aus `ADMIN_DB.locally_wissen` dazu, antwortet in 1–3 Sätzen und gibt Fragen,
+die es nicht kann, per Werkzeug `frage_weitergeben` als offene Frage an (`locally_fragen`, `quelle = 'website'`, ohne Telefon/E-Mail).
+Braucht Admin-Migration 0092 (Spalte `quelle`). Schalter aus = Chat wie vorher.
 
 ### Interne Dateien sperren (seit 2026-11-11)
 Pages veröffentlicht das ganze Repo (`pages_build_output_dir = "."`). Bis 11.11.2026 waren deshalb `CLAUDE.md`, `docs/`, `scripts/`, `migrations/`, `tmp/`, `.github/`, `wrangler.toml` und `package.json` öffentlich abrufbar. Jetzt gibt `functions/_middleware.js` dort 404 (Seite `404.html`, `noindex`). **Ausnahme:** `docs/news-regeln.md` und `docs/news-routine.md` bleiben erreichbar (mit `X-Robots-Tag: noindex`), weil die News-Routine sie per curl von der Live-Seite liest. Die Middleware läuft nur auf den Pfaden in `_routes.json` – **neue Function-Pfade oder neue interne Ordner dort eintragen**, sonst läuft die Function nicht bzw. der Ordner ist öffentlich. Achtung: Das GitHub-Repo selbst ist öffentlich, dort ist alles weiter lesbar.

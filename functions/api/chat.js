@@ -51,13 +51,54 @@ const TOOLS = [{
   },
 }];
 
+/* Locally (10.12.2026): Der Chat heißt Locally. Ist im Admin unter /admin/locally der Schalter „Website-Chat“ an, liest er das vom
+   Team freigegebene Wissen und die Regeln (ADMIN_DB.locally_wissen) dazu und gibt Fragen, die er nicht sicher kann, als offene Frage
+   an das Team weiter (ADMIN_DB.locally_fragen, nur der Fragetext ohne Telefon/E-Mail, keine IP). Schalter aus = wie bisher. */
+const TOOL_FRAGE = {
+  name: 'frage_weitergeben',
+  description: 'Gibt eine Frage, die du mit den Fakten und dem geprüften Wissen nicht sicher beantworten kannst, an das Team von Lokalbesucher weiter, damit es die richtige Antwort hinterlegt. Nur die Frage selbst, ohne Namen, Telefonnummern oder E-Mail-Adressen.',
+  strict: true,
+  input_schema: { type: 'object', additionalProperties: false, properties: { frage: { type: 'string', description: 'Die Frage des Besuchers, kurz, ohne Kontaktdaten' } }, required: ['frage'] },
+};
+export const ohneKontakt = (t) => String(t || '').replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[E-Mail]').replace(/(?:\+|00)\d[\d\s/().-]{6,}\d|\b0\d{2,5}[\s/.-]?\d[\d\s/.-]{4,}\d\b/g, '[Telefon]').trim();
+async function locallyKontext(env) {
+  if (!env.ADMIN_DB) return null;
+  try {
+    const s = await env.ADMIN_DB.prepare("SELECT value FROM settings WHERE key = 'locally_schalter'").first();
+    const an = !!(s && JSON.parse(s.value || '{}').website);
+    if (!an) return null;
+    const r = await env.ADMIN_DB.prepare('SELECT frage, antwort, art FROM locally_wissen WHERE aktiv = 1 ORDER BY id DESC LIMIT 150').all();
+    const w = r.results.filter((x) => x.art !== 'regel').map((x) => `F: ${x.frage}\nA: ${x.antwort}`).join('\n\n');
+    const g = r.results.filter((x) => x.art === 'regel').map((x) => `- ${x.frage ? `Bei „${x.frage}“: ` : ''}${x.antwort}`).join('\n');
+    return `
+
+Du bist Locally, die KI von Lokalbesucher. Antworte in 1 bis 3 kurzen Sätzen: die konkrete Antwort oder ein Link, ohne Einleitung und Floskeln.
+Kannst du eine Frage mit den Fakten oben und dem geprüften Wissen unten nicht sicher beantworten, rufe frage_weitergeben auf und sag danach in einem Satz, dass das Team die Frage klärt; biete an, dass sich jemand meldet.
+
+GEPRÜFTES WISSEN (vom Team freigegeben, geht vor):
+${w || '(noch leer)'}
+
+REGELN (aus Korrekturen des Teams, immer befolgen):
+${g || '(noch keine)'}`;
+  } catch (e) { console.log('locally-kontext', String(e).slice(0, 200)); return null; }
+}
+async function frageWeitergeben(env, frage) {
+  const f = ohneKontakt(frage).slice(0, 600); if (!f || !env.ADMIN_DB) return false;
+  const jetzt = Date.now();
+  try {
+    const da = await env.ADMIN_DB.prepare("SELECT id FROM locally_fragen WHERE status = 'offen' AND lower(frage) = lower(?) AND erstellt_at > ?").bind(f, jetzt - 864e5).first();
+    if (!da) await env.ADMIN_DB.prepare("INSERT INTO locally_fragen (lead_id, frage, antwort_ki, grund, status, erstellt_at, quelle) VALUES (NULL, ?, '', 'unsicher', 'offen', ?, 'website')").bind(f, jetzt).run();
+    return true;
+  } catch (e) { console.log('locally-frage', String(e).slice(0, 200)); return false; }
+}
+
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json;charset=utf-8', 'Cache-Control': 'no-store' } });
 
-async function claude(env, messages) {
+async function claude(env, messages, lo = null) {
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'anthropic-beta': 'server-side-fallback-2026-07-01' },
-    body: JSON.stringify({ model: MODELL, max_tokens: 2000, output_config: { effort: 'low' }, fallbacks: 'default', system: SYSTEM, tools: TOOLS, tool_choice: { type: 'auto' }, messages }),
+    body: JSON.stringify({ model: MODELL, max_tokens: 2000, output_config: { effort: 'low' }, fallbacks: 'default', system: lo ? SYSTEM + lo : SYSTEM, tools: lo ? [...TOOLS, TOOL_FRAGE] : TOOLS, tool_choice: { type: 'auto' }, messages }),
   });
   if (!res.ok) { console.log('chat-anthropic', res.status, (await res.text()).slice(0, 300)); throw new Error('anthropic-' + res.status); }
   return res.json();
@@ -88,12 +129,14 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    let r = await claude(env, messages), gespeichert = false;
+    const lo = await locallyKontext(env);
+    let r = await claude(env, messages, lo), gespeichert = false;
     /* Werkzeug-Schleife: höchstens zwei Runden (speichern, dann Bestätigung) */
     for (let i = 0; i < 2 && r.stop_reason === 'tool_use'; i++) {
       const ergebnisse = [];
       for (const b of r.content) {
         if (b.type !== 'tool_use') continue;
+        if (b.name === 'frage_weitergeben') { const ok = await frageWeitergeben(env, (b.input || {}).frage); ergebnisse.push({ type: 'tool_result', tool_use_id: b.id, content: ok ? 'Weitergegeben. Das Team hinterlegt die Antwort.' : 'Weitergeben hat nicht geklappt. Auf WhatsApp +49 151 22358883 verweisen.' }); continue; }
         const x = b.input || {}, ok = typeof x.name === 'string' && (String(x.telefon || '').trim() || /.+@.+\..+/.test(String(x.email || '')));
         let txt = 'Es fehlt Telefon oder E-Mail. Bitte beim Besucher nachfragen.';
         if (ok) {
@@ -106,7 +149,7 @@ export async function onRequestPost({ request, env }) {
       }
       messages.push({ role: 'assistant', content: r.content });       // unverändert zurückgeben (inkl. Denkblöcke)
       messages.push({ role: 'user', content: ergebnisse });
-      r = await claude(env, messages);
+      r = await claude(env, messages, lo);
     }
     if (r.stop_reason === 'refusal') return json({ ok: true, antwort: 'Dazu kann ich dir leider nichts sagen. Für alles rund um dein Google-Profil bin ich gern da, oder schreib uns per WhatsApp: +49 151 22358883.', gespeichert });
     const antwort = textVon(r) || 'Magst du mir kurz sagen, worum es geht?';
