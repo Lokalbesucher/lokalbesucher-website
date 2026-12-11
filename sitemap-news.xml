@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://lokalbesucher.de/news/2026-12-bing-local-pack-karte-klappt-auf/</loc>
+    <news:news>
+      <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
+      <news:publication_date>2026-12-11T08:00:00+02:00</news:publication_date>
+      <news:title>Bing testet Karte, die sich direkt in der Suche öffnet</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://lokalbesucher.de/news/2026-12-meta-muse-startet-in-deutschland/</loc>
     <news:news>
       <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
@@ -22,14 +30,6 @@
       <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
       <news:publication_date>2026-12-09T08:00:00+02:00</news:publication_date>
       <news:title>ChatGPT findet Konzerte und Kinos, noch nur in den USA</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://lokalbesucher.de/news/2026-12-search-console-klicks-ki-uebersichten-ki-modus/</loc>
-    <news:news>
-      <news:publication><news:name>Lokalbesucher</news:name><news:language>de</news:language></news:publication>
-      <news:publication_date>2026-12-08T08:00:00+02:00</news:publication_date>
-      <news:title>Search Console zeigt Klicks aus Googles KI-Antworten</news:title>
     </news:news>
   </url>
 </urlset>
