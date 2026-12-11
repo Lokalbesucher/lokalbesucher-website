@@ -322,7 +322,7 @@ Start erst nach Klick „Chat starten“ mit Hinweis (KI, Anthropic USA, keine C
 `anfrage_speichern`, wenn der Besucher Name + Telefon/E-Mail nennt → `crmLead()` (Tag „Website-Formular“, Formular `chat`,
 Verlauf in `data.chat`). Limit 40 Nachrichten je IP/Tag, 600 gesamt (KV). Lage: Desktop über dem WhatsApp-Knopf, Handy daneben,
 ausgeblendet solange der Cookie-Banner offen ist. Fakten im Systemprompt bei Preis-/Produktänderungen mitziehen.
-Datenschutz §10a „Chat“.
+Datenschutz §10a „Chat“. QR-Kurzlinks (`/q/…`, Admin-Worker): Datenschutz §11b (seit 11.12.2026).
 **Seit 10.12.2026 (Branch nacht/locally, noch nicht live) heißt der Chat Locally:** blauer Pin mit Animation (wie `lokalbesucher-tools/admin/src/locally-look.js`),
 Gelb nur für Knöpfe. Steht im Admin unter `/admin/locally` der Schalter „Website-Chat“ an (`ADMIN_DB.settings.locally_schalter`), nimmt
 `functions/api/chat.js` das freigegebene Wissen und die Regeln aus `ADMIN_DB.locally_wissen` dazu, antwortet in 1–3 Sätzen und gibt Fragen,
